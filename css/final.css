@@ -148,10 +148,6 @@ header nav a:hover {
     color: var(--white);
     background: var(--deep);
     
-    margin-top: calc(-1 * var(--bar));
-    min-height: 100vh;
-    min-height: 100svh;
-    padding-top: calc(6vw + var(--bar));
 }
 
 .hero-photo,

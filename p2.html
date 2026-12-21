@@ -1,93 +1,87 @@
 <!doctype html>
-<html>
+<html lang="zh-Hant">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content=" width=device-width, initial-scale=1.0 ">
-<title>Final</title>
-
-<link rel="stylesheet" href="css/p1.css">
-<link rel="stylesheet" href="css/p2.css">
-
-<script src="js/p2.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album | WanderIng</title>
+    <link rel="stylesheet" href="css/final.css">
+    <link rel="stylesheet" href="css/p2.css">
+    <script src="js/p2.js" defer></script>
 </head>
 
-<body class="kyoto-page">
+<body id="gototop" class="album-page">
 
-    <!-- 導覽列 -->
+    <!-- 導覽列：沿用首頁 nav.html -->
     <header>
-        <a href="p1.html" class="logo">Fragments.</a>
-        <a href="p1.html#kyoto">← Back to Home</a>
+        <div class="logo"><a href="index.html">WanderIng</a></div>
+        <nav id="site-nav" aria-label="網站導覽"></nav>
+        <button class="menu" type="button" aria-label="開啟選單"
+                aria-expanded="false" aria-controls="site-nav">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true">
+                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
+                      fill="currentColor"/>
+            </svg>
+        </button>
     </header>
 
-    <main>
-
-        <!-- 相簿標題 -->
-        <section class="album-title">
-
-            <p>02 / JAPAN</p>
-
-            <h1>KYOTO</h1>
-
-            <h2>京都 — 雪と後</h2>
-
-            <p>2025.01.05 — 01.10</p>
-
+    <main class="album-main">
+        <!-- 相簿介紹 -->
+        <section class="album-intro" aria-labelledby="album-name">
+            <div class="album-heading">
+                <a id="back-link" class="album-back" href="index.html#kyoto">← Back to Home</a>
+                <p id="album-country" class="album-country"></p>
+                <h1 id="album-name">Kyoto</h1>
+                <p id="album-date" class="album-date"></p>
+            </div>
+            <div class="album-description">
+                <h2 id="album-subtitle"></h2>
+                <p id="album-description"></p>
+            </div>
         </section>
 
-        <!-- 分類選單 -->
-        <div class="filter">
+        <!-- 照片分類 -->
+        <section class="album-collection" aria-label="照片相簿">
+            <div class="album-toolbar" hidden>
+                <div class="album-filters" aria-label="照片分類"></div>
+                <p id="photo-count" aria-live="polite"></p>
+            </div>
+            <p id="album-status" role="status">正在載入照片…</p>
 
-            <button data-category="all"
-                    class="active">All</button>
-
-            <button data-category="architecture">
-                Architecture
-            </button>
-
-            <button data-category="street">
-                Street
-            </button>
-
-            <button data-category="landscape">
-                Landscape
-            </button>
-
-            <button data-category="details">
-                Details
-            </button>
-
-        </div>
-
-        <!-- 瀑布流相簿 -->
-        <section id="gallery"></section>
-
+            <!-- 瀑布流照片由 JavaScript 產生 -->
+            <div id="gallery" class="gallery"></div>
+        </section>
     </main>
 
-    <!-- 照片放大視窗 -->
-    <dialog id="lightbox">
+    <!-- 點擊照片後放大，並顯示照片資訊 -->
+    <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="viewer-title">
+        <div class="viewer-panel">
+            <button class="viewer-close" type="button" aria-label="關閉照片">×</button>
 
-        <button class="close" aria-label="關閉">×</button>
-
-        <div class="lightbox-content">
-
-            <img id="large-image" alt="">
-
-            <div class="photo-info">
-                <h2 id="photo-title"></h2>
-                <p id="photo-location"></p>
-                <p id="photo-date"></p>
-                <p id="photo-description"></p>
+            <div class="viewer-image-wrap">
+                <img id="viewer-image" alt="">
+                <p id="viewer-error" hidden>照片載入失敗</p>
             </div>
 
+            <div class="viewer-info">
+                <p class="viewer-region" id="viewer-region"></p>
+                <h2 id="viewer-title"></h2>
+                <dl class="viewer-meta">
+                    <div id="viewer-location-row"><dt>地點</dt><dd id="viewer-location"></dd></div>
+                    <div id="viewer-date-row"><dt>日期</dt><dd id="viewer-date"></dd></div>
+                    <div id="viewer-category-row"><dt>分類</dt><dd id="viewer-category"></dd></div>
+                </dl>
+                <p id="viewer-description"></p>
+                <div class="viewer-controls">
+                    <button class="viewer-prev" type="button" aria-label="上一張">←</button>
+                    <span id="viewer-count" aria-live="polite"></span>
+                    <button class="viewer-next" type="button" aria-label="下一張">→</button>
+                </div>
+            </div>
         </div>
-
     </dialog>
 
-    <footer>
-        <a href="p1.html" class="logo">Fragments.</a>
-        <a href="#gototop">Back to top ↑</a>
-    </footer>
-
+    <div class="totopbt"><a href="#gototop" aria-label="回到頁首">↑</a></div>
+    <footer><p>© 2026 Personal Photography</p></footer>
 </body>
-
 </html>
