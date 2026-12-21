@@ -1,0 +1,1220 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600&display=swap');
+
+
+:root{
+
+    --white:#F2F5F4;
+    --themecolor:#031B20;
+    --textcolor:#598395;
+
+    --swiper-theme-color:#598395;
+
+}
+
+
+*{
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+    padding:0;
+    margin:0;
+
+    font-size:1rem;
+    font-weight:400;
+
+    color:var(--themecolor);
+    background:var(--white);
+
+    font-family:"Montserrat","Noto Sans TC",sans-serif;
+}
+
+
+h1,h2,h3,p{
+    margin:0;
+}
+
+
+::selection{
+    background:var(--textcolor);
+    color:var(--white);
+}
+
+
+a{
+    text-decoration:none;
+    color:inherit;
+    display:inline-block;
+
+    transition:.4s;
+}
+
+
+a:hover{
+    color:var(--textcolor);
+}
+
+
+img{
+    display:block;
+    width:100%;
+}
+
+
+button{
+    background:none;
+    border:none;
+    padding:0;
+
+    color:inherit;
+    font:inherit;
+
+    cursor:pointer;
+}
+
+
+/*header*/
+header{
+    width:88%;
+    margin:auto;
+    padding:25px 0;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    position:relative;
+    z-index:100;
+}
+
+
+
+/*logo*/
+.logo{
+    font-family:"Cormorant Garamond",serif;
+    font-size:2.2rem;
+    font-weight:600;
+    letter-spacing:-1px;
+}
+
+
+
+/*menu*/
+.menu{
+    display:none;
+}
+
+
+
+/*nav*/
+nav{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    gap:45px;
+}
+
+
+nav a{
+    font-size:.85rem;
+    font-weight:500;
+
+    position:relative;
+}
+
+
+
+/*滑鼠移入底線動畫*/
+nav a::after{
+    content:"";
+
+    position:absolute;
+    left:0;
+    bottom:-5px;
+
+    width:0;
+    height:1px;
+
+    background:var(--textcolor);
+
+    transition:.4s;
+}
+
+
+nav a:hover::after{
+    width:100%;
+}
+
+
+/*最後一個按鈕*/
+nav a:last-child{
+    border:1px solid var(--themecolor);
+    border-radius:50px;
+
+    padding:12px 25px;
+}
+
+
+nav a:last-child:hover{
+    background:var(--themecolor);
+    color:var(--white);
+}
+
+
+nav a:last-child::after{
+    display:none;
+}
+
+
+
+/*hero*/
+.hero{
+    width:88%;
+    margin:auto;
+
+    padding-top:50px;
+    padding-bottom:140px;
+}
+
+
+
+/*hero-title*/
+.hero-title{
+    position:relative;
+    z-index:2;
+
+    pointer-events:none;
+}
+
+
+.hero-title h1{
+    font-family:"Cormorant Garamond",serif;
+    font-weight:400;
+    font-size:13.5vw;
+
+    letter-spacing:-.065em;
+    line-height:1;
+
+    text-align:center;
+}
+
+
+/*hero-content*/
+.hero-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+}
+
+
+/*hero-text*/
+.hero-text{
+    width:38%;
+    padding-bottom:30px;
+}
+
+
+.hero-text h2{
+    font-family:"Cormorant Garamond",serif;
+    font-size:4.5vw;
+    font-weight:400;
+    font-style:italic;
+
+    letter-spacing:-.04em;
+}
+
+
+.hero-text p{
+    margin-top:30px;
+
+    font-size:.95rem;
+    font-weight:300;
+    line-height:1.8;
+}
+
+
+/*explore*/
+.explore{
+    display:inline-flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:40px;
+
+    margin-top:45px;
+    padding:10px 12px 10px 25px;
+
+    font-size:.85rem;
+
+    background:var(--themecolor);
+    color:var(--white);
+
+    border-radius:50px;
+}
+
+
+.explore span{
+    width:35px;
+    height:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border:1px solid var(--white);
+    border-radius:50%;
+
+    transition:.4s;
+}
+
+
+.explore:hover{
+    background:var(--textcolor);
+    color:var(--white);
+}
+
+
+.explore:hover span{
+    transform:rotate(-45deg);
+}
+
+
+/*hero-photo*/
+.hero-photo{
+    width:100%;
+    margin-top:-2.5vw;
+
+    position:relative;
+    z-index:1;
+}
+
+
+.hero-photo img{
+    width:100%;
+    aspect-ratio:16/10;
+
+    object-fit:cover;
+    object-position:center;
+
+    border-radius:12px;
+}
+
+
+/*photo-caption*/
+.photo-caption{
+    display:flex;
+    justify-content:space-between;
+
+    margin-top:15px;
+
+    font-size:.7rem;
+    letter-spacing:1.5px;
+}
+
+
+
+
+/*article*/
+article{
+    width:100%;
+}
+
+
+/*content*/
+.content{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+}
+
+
+#status{
+    text-align:center;
+    padding:100px 0;
+}
+
+
+/*card*/
+.card{
+    width:100%;
+    padding:8vw 6%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:6%;
+}
+
+
+/*偶數區塊反向排列*/
+.card:nth-child(even){
+    flex-direction:row-reverse;
+
+    background:var(--themecolor);
+    color:var(--white);
+}
+
+
+/*card-text*/
+.card-text{
+    width:38%;
+    min-width:0;
+}
+
+
+.number{
+    font-size:.8rem;
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+}
+
+
+.card-text h2{
+    font-family:"Cormorant Garamond",serif;
+    font-size:6vw;
+    font-weight:400;
+
+    letter-spacing:-.05em;
+    line-height:1;
+
+    text-transform:uppercase;
+
+    margin:20px 0;
+}
+
+
+.card-text h3{
+    font-family:"Noto Serif TC",serif;
+    font-size:1.4rem;
+    font-weight:400;
+
+    letter-spacing:8px;
+}
+
+
+/*subtitle*/
+.subtitle{
+    font-family:"Cormorant Garamond","Noto Serif TC",serif;
+    font-size:1.3rem;
+
+    margin-top:15px;
+}
+
+
+/*days*/
+.days{
+    margin:25px 0;
+
+    font-size:.8rem;
+    letter-spacing:1.5px;
+}
+
+
+/*description*/
+.description{
+    font-size:.95rem;
+    font-weight:300;
+
+    line-height:2;
+    letter-spacing:1px;
+}
+
+
+/*album*/
+
+.album{
+    margin-top:35px;
+    padding:15px 30px;
+
+    font-size:.85rem;
+
+    border:1px solid currentColor;
+    border-radius:50px;
+}
+
+
+.album:hover{
+    background:var(--white);
+    color:var(--themecolor);
+}
+
+
+/*card-photo*/
+
+.card-photo{
+    width:43%;
+    min-width:0;
+}
+
+
+/*swiper*/
+.swiper{
+    width:100%;
+    aspect-ratio:4/3;
+
+    border-radius:12px;
+    overflow:hidden;
+}
+
+
+.swiper-slide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+
+.swiper-slide img{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:transform .8s;
+}
+
+
+.swiper-slide img:hover{
+    transform:scale(1.04);
+}
+
+
+/*swiper-control*/
+.swiper-control{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:20px;
+}
+
+
+/*照片編號*/
+.swiper-control .swiper-pagination{
+    position:static;
+    width:auto;
+
+    font-size:.8rem;
+    letter-spacing:2px;
+}
+
+
+/*左右箭頭*/
+.arrow{
+    display:flex;
+    gap:25px;
+}
+
+
+.arrow button{
+    font-size:1.8rem;
+    transition:.3s;
+}
+
+
+.arrow button:hover{
+    color:var(--textcolor);
+}
+
+
+.prev:hover{
+    transform:translateX(-5px);
+}
+
+
+.next:hover{
+    transform:translateX(5px);
+}
+
+
+
+/*totop*/
+.totopbt{
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    z-index:1000;
+}
+
+
+.totopbt a{
+    display:block;
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    text-align:center;
+    line-height:50px;
+
+    background:var(--themecolor);
+    color:var(--white);
+
+    border:1px solid var(--white);
+}
+
+
+.totopbt a:hover{
+    background:var(--textcolor);
+}
+
+
+
+/*footer*/
+footer{
+    width:88%;
+    margin:auto;
+
+    padding:45px 0;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    border-top:1px solid var(--textcolor);
+
+    font-size:.8rem;
+}
+
+
+
+
+/*for tablets*/
+
+@media only screen and (max-width:1200px){
+
+    nav{
+        gap:30px;
+    }
+
+    .hero{
+        padding-bottom:100px;
+    }
+
+    .description{
+        font-size:.9rem;
+    }
+
+}
+
+
+/* =========================================
+   Header 透明導覽列
+========================================= */
+
+header{
+    position:absolute;
+
+    top:0;
+    left:6%;
+
+    width:88%;
+    padding:30px 0;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    color:var(--white);
+
+    background:transparent;
+
+    z-index:100;
+}
+
+
+header a{
+    color:var(--white);
+}
+
+
+header a:hover{
+    color:var(--white);
+    opacity:.7;
+}
+
+
+nav a::after{
+    background:var(--white);
+}
+
+
+nav a:last-child{
+    border:1px solid var(--white);
+}
+
+
+nav a:last-child:hover{
+    background:var(--white);
+    color:var(--themecolor);
+    opacity:1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   Hero 滿版首頁
+========================================= */
+
+.hero{
+    position:relative;
+
+    width:100%;
+    height:100vh;
+    height:100svh;
+
+    min-height:550px;
+
+    padding:0;
+    margin:0;
+
+    overflow:hidden;
+
+    background:var(--themecolor);
+    color:var(--white);
+}
+
+
+/*背景照片*/
+
+.hero-photo{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    margin:0;
+
+    z-index:0;
+}
+
+
+.hero-photo img{
+    display:block;
+
+    width:100%;
+    height:100%;
+
+    aspect-ratio:auto;
+
+    object-fit:cover;
+    object-position:center;
+
+    border-radius:0;
+
+    opacity:0;
+
+    transition:opacity 1.2s ease;
+}
+
+
+/*照片載入後淡入*/
+
+.hero-photo img.loaded{
+    opacity:1;
+}
+
+
+/*照片遮罩*/
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(3,27,32,.45) 0%,
+        rgba(3,27,32,.15) 50%,
+        rgba(3,27,32,.65) 100%
+    );
+
+    z-index:1;
+
+    pointer-events:none;
+}
+
+/* =========================================
+   Hero Title
+========================================= */
+
+.hero-title{
+    position:absolute;
+
+    top:42%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:88%;
+
+    text-align:center;
+
+    z-index:2;
+}
+
+
+.hero-title p{
+    font-size:.75rem;
+    font-weight:400;
+
+    letter-spacing:6px;
+}
+
+
+.hero-title h1{
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:13vw;
+    font-weight:400;
+
+    line-height:1;
+    letter-spacing:-.055em;
+
+    margin:0;
+
+    white-space:nowrap;
+}
+
+
+.hero-title h2{
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:3.5vw;
+    font-weight:400;
+    font-style:italic;
+
+    letter-spacing:-.03em;
+
+    margin-top:-.5vw;
+}
+
+
+/* =========================================
+   Hero Bottom
+========================================= */
+
+.hero-bottom{
+    position:absolute;
+
+    bottom:7%;
+    left:6%;
+
+    width:88%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+
+    z-index:2;
+}
+
+
+.hero-text{
+    width:auto;
+    padding:0;
+}
+
+
+.hero-text p{
+    margin:0;
+
+    font-size:.9rem;
+    font-weight:300;
+
+    line-height:1.7;
+}
+
+
+/*Explore*/
+
+.explore{
+    margin-top:25px;
+
+    border:1px solid var(--white);
+
+    background:transparent;
+    color:var(--white);
+
+    transition:.4s;
+}
+
+
+.explore:hover{
+    background:var(--white);
+    color:var(--themecolor);
+}
+
+
+.explore:hover span{
+    border-color:var(--themecolor);
+}
+
+
+/*右下角地區資訊*/
+
+.photo-caption{
+    display:block;
+
+    text-align:right;
+
+    margin:0;
+}
+
+
+#hero-region{
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:2.5rem;
+
+    letter-spacing:2px;
+}
+
+
+#hero-date{
+    margin-top:8px;
+
+    font-size:.75rem;
+
+    letter-spacing:2px;
+}
+
+
+/* =========================================
+   3D 照片輪播
+========================================= */
+
+.card-photo{
+    width:56%;
+    min-width:0;
+
+    position:relative;
+}
+
+
+/*輪播展示範圍*/
+
+.card-photo .swiper{
+    width:100%;
+    height:clamp(350px, 38vw, 650px);
+
+    aspect-ratio:auto;
+
+    overflow:hidden;
+
+    border-radius:0;
+}
+
+
+/*每張照片的容器*/
+
+.card-photo .swiper-slide{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:.35;
+
+    transition:opacity .6s ease;
+}
+
+
+/*照片原始比例*/
+
+.card-photo .swiper-slide img{
+    display:block;
+
+    width:auto;
+    height:auto;
+
+    max-width:100%;
+    max-height:88%;
+
+    object-fit:contain;
+
+    border-radius:8px;
+
+    transform:scale(.78);
+
+    transition:
+        transform .8s ease,
+        box-shadow .8s ease;
+}
+
+
+/*目前正在播放的照片*/
+
+.card-photo .swiper-slide-active{
+    opacity:1;
+    z-index:3;
+}
+
+
+/*中間照片懸浮效果*/
+
+.card-photo .swiper-slide-active img{
+
+    transform:scale(1) translateY(-8px);
+
+    box-shadow:
+        0 20px 35px rgba(3,27,32,.22),
+        0 5px 12px rgba(3,27,32,.12);
+}
+
+
+/*上一張照片*/
+
+.card-photo .swiper-slide-prev{
+    opacity:.35;
+    cursor:pointer;
+}
+
+
+/*下一張照片*/
+
+.card-photo .swiper-slide-next{
+    opacity:.35;
+    cursor:pointer;
+}
+
+
+/*滑鼠移入左右照片*/
+
+.card-photo .swiper-slide-prev:hover,
+.card-photo .swiper-slide-next:hover{
+
+    opacity:.65;
+
+}
+
+
+/*避免沿用之前的hover放大效果*/
+
+.card-photo .swiper-slide:not(.swiper-slide-active) img:hover{
+    transform:scale(.78);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*for mobile*/
+
+@media only screen and (max-width:768px){
+
+    /*header*/
+
+    header{
+        width:90%;
+        padding:20px 0;
+    }
+
+
+    /*logo*/
+
+    .logo{
+        font-size:1.8rem;
+    }
+
+
+    /*menu*/
+
+    .menu{
+        display:block;
+        width:32px;
+    }
+
+
+    .menu svg{
+        display:block;
+        width:100%;
+    }
+
+
+    /*nav*/
+
+    nav{
+        display:none;
+
+        position:absolute;
+        top:100%;
+        left:0;
+
+        width:100%;
+
+        flex-direction:column;
+        gap:0;
+
+        background:var(--white);
+    }
+
+
+    nav.open{
+        display:flex;
+    }
+
+
+    nav a{
+        width:100%;
+        text-align:center;
+
+        padding:20px;
+
+        border-top:1px solid var(--textcolor);
+    }
+
+
+    nav a:last-child{
+        border-radius:0;
+        padding:20px;
+    }
+
+
+    /*hero*/
+
+    .hero{
+        width:90%;
+        padding-top:35px;
+        padding-bottom:80px;
+    }
+
+
+    .hero-top{
+        font-size:.55rem;
+        letter-spacing:1px;
+    }
+
+
+    .hero-title h1{
+        font-size:13.5vw;
+        margin:20px 0;
+    }
+
+
+    .hero-content{
+        flex-direction:column-reverse;
+        gap:30px;
+    }
+
+
+    .hero-text{
+        width:100%;
+    }
+
+
+    .hero-text h2{
+        font-size:3rem;
+    }
+
+
+    .hero-text p{
+        margin-top:15px;
+    }
+
+
+    .hero-photo{
+        width:100%;
+    }
+
+
+    .hero-photo img{
+        aspect-ratio:4/3;
+    }
+
+
+    .photo-caption{
+        font-size:.6rem;
+    }
+
+
+    .explore{
+        margin-top:25px;
+    }
+
+
+    /*section*/
+
+    .section-title h2{
+        font-size:2.5rem;
+    }
+
+
+    /*card*/
+
+    .card,
+    .card:nth-child(even){
+        flex-direction:column;
+
+        gap:35px;
+        padding:70px 6%;
+    }
+
+
+    .card-text{
+        width:100%;
+    }
+
+
+    .card-text h2{
+        font-size:13vw;
+    }
+
+
+    .card-photo{
+        width:100%;
+    }
+
+
+    /*footer*/
+
+    footer{
+        flex-wrap:wrap;
+        gap:20px;
+
+        font-size:.7rem;
+    }
+
+}
