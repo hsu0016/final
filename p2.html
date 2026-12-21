@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content=" width=device-width, initial-scale=1.0 ">
+<title>Final</title>
+
+<link rel="stylesheet" href="css/p1.css">
+<link rel="stylesheet" href="css/p2.css">
+
+<script src="js/p2.js" defer></script>
+</head>
+
+<body class="kyoto-page">
+
+    <!-- 導覽列 -->
+    <header>
+        <a href="p1.html" class="logo">Fragments.</a>
+        <a href="p1.html#kyoto">← Back to Home</a>
+    </header>
+
+    <main>
+
+        <!-- 相簿標題 -->
+        <section class="album-title">
+
+            <p>02 / JAPAN</p>
+
+            <h1>KYOTO</h1>
+
+            <h2>京都 — 雪と後</h2>
+
+            <p>2025.01.05 — 01.10</p>
+
+        </section>
+
+        <!-- 分類選單 -->
+        <div class="filter">
+
+            <button data-category="all"
+                    class="active">All</button>
+
+            <button data-category="architecture">
+                Architecture
+            </button>
+
+            <button data-category="street">
+                Street
+            </button>
+
+            <button data-category="landscape">
+                Landscape
+            </button>
+
+            <button data-category="details">
+                Details
+            </button>
+
+        </div>
+
+        <!-- 瀑布流相簿 -->
+        <section id="gallery"></section>
+
+    </main>
+
+    <!-- 照片放大視窗 -->
+    <dialog id="lightbox">
+
+        <button class="close" aria-label="關閉">×</button>
+
+        <div class="lightbox-content">
+
+            <img id="large-image" alt="">
+
+            <div class="photo-info">
+                <h2 id="photo-title"></h2>
+                <p id="photo-location"></p>
+                <p id="photo-date"></p>
+                <p id="photo-description"></p>
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <footer>
+        <a href="p1.html" class="logo">Fragments.</a>
+        <a href="#gototop">Back to top ↑</a>
+    </footer>
+
+</body>
+
+</html>

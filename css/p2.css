@@ -1,0 +1,183 @@
+.kyoto-page {
+    background: var(--deep);
+    color: var(--white);
+}
+
+/* 相簿標題 */
+.album-title {
+    text-align: center;
+    padding: 80px 5%;
+}
+
+.album-title h1 {
+    font-family: var(--title-font);
+    font-size: 17vw;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+}
+
+.album-title h2 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.album-title p {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+}
+
+/* 分類選單 */
+.filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+
+    margin-bottom: 50px;
+}
+
+.filter button {
+    padding: 8px 0;
+    font-size: 0.85rem;
+    opacity: 0.65;
+    transition: 0.3s;
+}
+
+.filter button:hover,
+.filter button.active {
+    opacity: 1;
+    border-bottom: 1px solid var(--lake);
+}
+
+/* 瀑布流 */
+#gallery {
+    width: 88%;
+    margin: 0 auto 100px;
+
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.photo-item {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+
+    break-inside: avoid;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.photo-item img {
+    width: 100%;
+    height: auto;
+
+    transition: transform 0.6s;
+}
+
+.photo-item:hover img {
+    transform: scale(1.05);
+}
+
+/* 照片放大視窗 */
+#lightbox {
+    position: fixed;
+    margin: auto;
+
+    width: 90%;
+    max-width: 1400px;
+    max-height: 92vh;
+
+    padding: 45px;
+    border: none;
+    border-radius: 12px;
+
+    background: var(--deep);
+    color: var(--white);
+}
+
+#lightbox::backdrop {
+    background: rgb(3 27 32 / 88%);
+    backdrop-filter: blur(8px);
+}
+
+.lightbox-content {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+}
+
+#large-image {
+    width: 65%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.photo-info {
+    width: 30%;
+}
+
+.photo-info h2 {
+    font-family: var(--title-font);
+    font-size: 2.5rem;
+    margin-bottom: 25px;
+}
+
+.photo-info p {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+#photo-description {
+    margin-top: 35px;
+    font-weight: 300;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    font-size: 2rem;
+}
+
+/* 平板 */
+@media screen and (max-width: 900px) {
+
+    #gallery {
+        column-count: 2;
+    }
+}
+
+/* 手機 */
+@media screen and (max-width: 600px) {
+
+    #gallery {
+        column-count: 1;
+    }
+
+    .filter {
+        gap: 15px;
+        padding: 0 5%;
+    }
+
+    .filter button {
+        font-size: 0.7rem;
+    }
+
+    .lightbox-content {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    #large-image,
+    .photo-info {
+        width: 100%;
+    }
+
+    #lightbox {
+        padding: 45px 20px 25px;
+    }
+}

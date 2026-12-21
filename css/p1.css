@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap');
+
+/* 全站配色 */
+:root {
+    --deep: #031B20;
+    --lake: #598395;
+    --white: #F2F5F4;
+
+    --title-font: "Cormorant Garamond", "Noto Serif TC", serif;
+    --body-font: "Montserrat", "Noto Sans TC", sans-serif;
+}
+
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    color: var(--deep);
+    font-family: var(--body-font);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--lake);
+    color: var(--white);
+}
+
+/* 導覽列 */
+header {
+    width: 100%;
+    padding: 28px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid var(--lake);
+}
+
+.logo {
+    font-family: var(--title-font);
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+nav {
+    display: flex;
+    gap: 40px;
+}
+
+nav a {
+    font-size: 0.85rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--lake);
+}
+
+/* 開場主視覺 */
+.hero {
+    padding: 5% 6% 10%;
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: var(--title-font);
+    font-size: 13.5vw;
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 1.1;
+
+    position: relative;
+    z-index: 2;
+}
+
+.hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-text {
+    width: 40%;
+}
+
+.hero-text h2 {
+    font-family: var(--title-font);
+    font-size: clamp(2rem, 4vw, 5rem);
+    font-weight: 400;
+    font-style: italic;
+}
+
+.hero-text p {
+    margin: 24px 0;
+    line-height: 1.8;
+    font-size: 0.9rem;
+}
+
+.scroll-btn {
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.hero-image {
+    width: 48%;
+    margin-top: -2vw;
+}
+
+.hero-image img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* 地區展示區 */
+.region {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7%;
+
+    padding: 10% 6%;
+}
+
+/* 京都反向排列 */
+.region:nth-child(even) {
+    flex-direction: row-reverse;
+    background: var(--deep);
+    color: var(--white);
+}
+
+.region-info {
+    width: 38%;
+    min-width: 0;
+}
+
+.region-number {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+}
+
+.region-info h2 {
+    font-family: var(--title-font);
+    font-size: clamp(2.5rem, 6vw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.05em;
+
+    margin: 15px 0;
+}
+
+.region-info h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.region-date {
+    margin: 18px 0;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.region-description {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+/* 相簿按鈕 */
+.album-btn {
+    display: inline-block;
+    margin-top: 36px;
+    padding: 14px 28px;
+
+    border: 1px solid currentColor;
+    border-radius: 50px;
+
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.album-btn:hover {
+    background: var(--white);
+    color: var(--deep);
+}
+
+/* 照片輪播 */
+.slider {
+    width: 55%;
+    min-width: 0;
+}
+
+.slider-image {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.slider-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    transition: transform 0.8s;
+}
+
+.slider-image:hover img {
+    transform: scale(1.04);
+}
+
+.slider-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+.slider-count {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+.slider-buttons {
+    display: flex;
+    gap: 25px;
+}
+
+.slider-buttons button {
+    font-size: 1.5rem;
+}
+
+.slider-buttons button:hover {
+    color: var(--lake);
+}
+
+/* 頁尾 */
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 40px 6%;
+    border-top: 1px solid var(--lake);
+    font-size: 0.8rem;
+}
+
+/* 手機版 */
+@media screen and (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 0.7rem;
+    }
+
+    .hero {
+        padding: 12% 5%;
+    }
+
+    .hero-top {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        margin: 20px 0;
+    }
+
+    .hero-bottom,
+    .region,
+    .region:nth-child(even) {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .hero-text,
+    .hero-image,
+    .region-info,
+    .slider {
+        width: 100%;
+    }
+
+    .region {
+        padding: 70px 6%;
+    }
+
+    .region-info h2 {
+        font-size: 13vw;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+}
