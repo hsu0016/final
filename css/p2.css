@@ -105,6 +105,7 @@
     padding: 0;
     max-height: calc(100dvh - var(--bar, 76px) - 35px);
     overflow-y: auto;
+    
 }
 
 .p2-filters {
@@ -412,7 +413,7 @@ body.viewer-open {
 .viewer-meta dd { margin: 0; }
 
 #viewer-description {
-    font: 300 .95rem/2 var(--zh-text);
+    font: 300 1rem/2 var(--zh-text);
     white-space: pre-wrap;
 }
 
@@ -429,7 +430,7 @@ body.viewer-open {
     width: 44px;
     height: 44px;
     font-size: 1.4rem;
-    border: 1px solid rgb(242 245 244 / 50%);
+    border: 1px solid var(--lake);
     border-radius: 50%;
     /* Hover 進出時立即換色，避免移開滑鼠後延遲 */
     transition: none;
