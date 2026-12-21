@@ -124,7 +124,6 @@ async function initP2() {
         $('#p2-name').textContent = region.name_en || region.name;
         $('#p2-country').textContent = region.country || '';
         $('#p2-date').textContent = region.days || '';
-        $('#p2-subtitle').textContent = region.subtitle || '';
         $('#p2-description').textContent = region.description || '';
 
         if (!p2Photos.length) {

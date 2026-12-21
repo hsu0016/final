@@ -32,22 +32,20 @@
                 <p id="p2-country" class="p2-country"></p>
                 <h1 id="p2-name">Kyoto</h1>
                 <p id="p2-date" class="p2-date"></p>
-            </div>
-            <div class="p2-description">
-                <h2 id="p2-subtitle"></h2>
-                <p id="p2-description"></p>
+                <p id="p2-description" class="p2-description"></p>
             </div>
         </section>
 
         <!-- 照片分類 -->
         <section class="p2-collection" aria-label="照片相簿">
-            <div class="p2-toolbar" hidden>
-                <div class="p2-filters" aria-label="照片分類"></div>
+            <!-- 左側直排分類，捲動相簿時保持可見 -->
+            <aside class="p2-toolbar" aria-label="照片分類" hidden>
+                <div class="p2-filters"></div>
                 <p id="photo-count" aria-live="polite"></p>
-            </div>
+            </aside>
             <p id="p2-status" role="status">正在載入照片…</p>
 
-            <!-- 固定拼貼格位由 JavaScript 建立，照片每次重新整理隨機填入 -->
+            <!-- 連續拼貼格位由 JavaScript 建立，照片隨機填入且間距一致 -->
             <div id="p2-gallery" class="p2-gallery"></div>
         </section>
     </main>
