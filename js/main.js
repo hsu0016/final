@@ -149,10 +149,12 @@ function initRegions() {
             card.querySelectorAll('[data-field]').forEach(el => {
                 el.textContent = fields[el.dataset.field] ?? '';
             });
-            // 只有京都可以進入第二頁
-            if (region.region !== 'kyoto') {
-                card.querySelector('.album-btn').remove();
-            }
+            // 三個地區共用同一頁，按鈕依地區顯示當地語言
+            const album = card.querySelector('.album-btn');
+            const german = region.region === 'vienna';
+            album.lang = german ? 'de' : 'ja';
+            album.textContent = german ? 'Album ansehen ↗' : 'アルバムを見る ↗';
+            album.href = 'p2.html';
             // 建立照片輪播
             const slider = card.querySelector('.slider');
             container.appendChild(card);
@@ -351,6 +353,82 @@ function pad(value) {
     return String(value).padStart(2, '0');
 }
 
+// 首頁互動：滑鼠移入、觸控點按或鍵盤聚焦
+function initHeroMotion() {
+    const hero = document.querySelector('.hero');
+    const title = hero.querySelector('.hero-title');
+    const overlay = hero.querySelector('.hero-overlay');
+    const duration = 1500; // 淡入時間，單位為毫秒
+
+    // 將原本的連結移到副標題，保留點擊捲動事件
+    const subtitle = title.querySelector('p');
+    const explore = hero.querySelector('.explore');
+    const arrow = explore.querySelector('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    explore.replaceChildren(subtitle.textContent.trim(), arrow);
+    subtitle.replaceChildren(explore);
+    hero.querySelector('.hero-text')?.remove();
+
+    let hovered = false;
+    let tapped = false;
+    let focused = false;
+
+    function update() {
+        const show = hovered || tapped || focused;
+        if (show === hero.classList.contains('revealed')) return;
+        const start = {
+            opacity: getComputedStyle(title).opacity,
+            transform: getComputedStyle(title).transform
+        };
+        const shade = Number(getComputedStyle(overlay).opacity);
+        for (const layer of [title, overlay]) {
+            layer.getAnimations().forEach(animation => animation.cancel());
+        }
+        hero.classList.toggle('revealed', show);
+        if (reduced.matches) return;
+
+        const timing = {duration: show ? duration : 850, easing: 'ease-in-out'};
+        title.animate([start, {
+            transform: getComputedStyle(title).transform,
+            opacity: getComputedStyle(title).opacity
+        }], timing);
+
+        // 原圖 → 染色 → 逐漸變淺。遮罩不位移。
+        const colors = [{opacity: shade}];
+        if (show) colors.push({opacity: Math.max(shade, .86), offset: .36});
+        colors.push({opacity: getComputedStyle(overlay).opacity});
+        overlay.animate(colors, timing);
+    }
+    function enter(e) {
+        if (e.pointerType !== 'mouse' || hovered) return;
+        hovered = true;
+        tapped = false;
+        update();
+    }
+    hero.addEventListener('pointerenter', enter);
+    hero.addEventListener('pointermove', enter);
+    hero.addEventListener('pointerleave', e => {
+        if (e.pointerType !== 'mouse') return;
+        hovered = false;
+        update();
+    });
+    hero.addEventListener('click', e => {
+        if (e.target.closest('a, button') || hovered) return;
+        tapped = !tapped;
+        update();
+    });
+    hero.addEventListener('focusin', e => {
+        focused = e.target.matches(':focus-visible');
+        update();
+    });
+    hero.addEventListener('focusout', () => {
+        focused = false;
+        update();
+    });
+    document.querySelector('.totopbt a').setAttribute('aria-label', '回到頁首');
+}
+
+initHeroMotion();
 // 啟動功能
 
 initMenu();
