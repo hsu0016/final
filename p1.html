@@ -1,11 +1,17 @@
 <!doctype html>
 <html>
+
 <head>
+  
 <meta charset="utf-8">
-<meta name="viewport" content=" width=device-width, initial-scale=1.0 ">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Final</title>
 
-<link rel="stylesheet" href="css/p1.css">
+<!--original-->    
+<link href="css/p1.css" rel="stylesheet" type="text/css">
+
+<!-- JavaScript -->
 <script src="js/p1.js" defer></script>
 
 
@@ -13,68 +19,88 @@
 
 <body>
 
-    <!-- 導覽列 -->
-    <header>
-        <a href="p1.html" class="logo">
-            Fragments.
-        </a>
+<!-- Header -->
+<div id="header"></div>
 
-        <nav>
-            <a href="#fukuoka">Fukuoka</a>
-            <a href="#kyoto">Kyoto</a>
-            <a href="#vienna">Vienna</a>
-        </nav>
-    </header>
 
-    <main>
+<!-- Hero -->
+<section class="hero">
 
-        <!-- 開場主視覺 -->
-        <section class="hero">
+    <!-- 上方小標題 -->
+    <div class="hero-top">
+        <p>PERSONAL TRAVEL ARCHIVE</p>
+        <p>2024 — 2026</p>
+    </div>
 
-            <div class="hero-top">
-                <p>Personal Photography Collection</p>
-                <p>2024 — 2026</p>
+    <!-- 主標題 -->
+    <div class="hero-title">
+        <h1>FRAGMENTS</h1>
+    </div>
+
+    <!-- 下方圖文 -->
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <h2>of my journeys.</h2>
+
+            <p>
+                Somewhere between<br>
+                the places I've been<br>
+                and the moments I remember.
+            </p>
+
+            <a href="#fukuoka" class="explore">
+                Explore
+                <span>↓</span>
+            </a>
+
+        </div>
+
+        <!-- 主視覺照片 -->
+        <div class="hero-photo">
+
+            <img src="images/kyoto/kyoto_07.jpg"
+                    alt="京都銀閣寺">
+
+            <div class="photo-caption">
+                <p>01 / KYOTO, JAPAN</p>
+                <p>JAN. 2025</p>
             </div>
 
-            <h1>FRAGMENTS</h1>
+        </div>
 
-            <div class="hero-bottom">
+    </div>
 
-                <div class="hero-text">
-                    <h2>of my journeys.</h2>
+</section>
 
-                    <p>
-                        A collection of places,<br>
-                        memories and little moments.
-                    </p>
 
-                    <a href="#fukuoka" class="scroll-btn">
-                        Scroll to explore ↓
-                    </a>
-                </div>
+<!-- Travel Collection -->
+<section class="collection">
 
-                <div class="hero-image">
-                    <img src="images/kyoto/kyoto_07.jpg"
-                         alt="雪後的銀閣寺">
-                </div>
+    <div class="collection-title">
+        <h2>Selected Journeys</h2>
+        <p>( 03 )</p>
+    </div>
 
-            </div>
+    <!-- 由 JavaScript 讀取 JSON -->
+    <div id="regions"></div>
 
-        </section>
+</section>
 
-        <!-- 地區展示區，由 JavaScript 產生 -->
-        <div id="regions"></div>
 
-    </main>
+<!-- Footer -->
+<footer>
 
-    <!-- 頁尾 -->
-    <footer>
-        <a href="p1.html" class="logo">Fragments.</a>
+    <div class="footer-logo">
+        <a href="p1.html">Fragments.</a>
+    </div>
 
-        <p>© 2026 Travel Photography</p>
+    <p>© 2026 Personal Photography</p>
 
-        <a href="#gototop">Back to top ↑</a>
-    </footer>
+    <a href="#">Back to top ↑</a>
+
+</footer>
 
 </body>
 
