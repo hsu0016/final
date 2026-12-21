@@ -360,12 +360,12 @@ body.viewer-open {
 .viewer-close {
     position: absolute;
     top: 0;
-    right: 0;
+    right: 16%;
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    font: 300 2.2rem/1 var(--en-text);
+    width: 60px;
+    height: 60px;
+    font: 300 3.5rem/1 var(--en-text);
     color: var(--white);
 }
 
