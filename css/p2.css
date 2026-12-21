@@ -4,6 +4,10 @@
 ======================================== */
 
 .p2-page {
+    /* Back to home 的位置調整：正值往右／往下，負值往左／往上 */
+    --back-x:-60px;
+    --back-y: -4px;
+
     background: var(--deep);
     color: var(--white);
 }
@@ -37,6 +41,7 @@
 
 .p2-page .logo .p2-back {
     display: inline-block;
+    transform: translate(var(--back-x), var(--back-y));
     color: var(--deep);
     font-family: var(--en-text);
     font-size: clamp(.85rem, 1.25vw, 1.05rem);
@@ -96,9 +101,8 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 18px;
-    padding: 0 12px 0 0;
-    border-right: 1px solid var(--lake);
+    gap: 10px;
+    padding: 0;
     max-height: calc(100dvh - var(--bar, 76px) - 35px);
     overflow-y: auto;
 }
@@ -108,6 +112,8 @@
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    padding-right: 12px;
+    border-right: 1px solid rgb(242 245 244 / 22%);
 }
 
 .p2-filters button {
@@ -116,7 +122,7 @@
     padding: 10px 13px;
     text-align: left;
     border-radius: 30px;
-    border: 1.5px solid transparent;
+    border: 1px solid transparent;
     font-family: var(--en-text);
     font-size: .84rem;
     white-space: normal;
@@ -126,7 +132,7 @@
 }
 
 .p2-filters button[aria-pressed="true"] {
-    background: var(--lake);
+    background: var(--white);
     color: var(--deep);
 }
 
@@ -135,7 +141,9 @@
 }
 
 #photo-count {
-    padding-left: 13px;
+    /* 張數置於分類右側直線的正下方，靠右對齊 */
+    margin: 0;
+    text-align: right;
     font-family: var(--en-text);
     font-size: .76rem;
     white-space: nowrap;
@@ -340,8 +348,9 @@ body.viewer-open {
 .viewer-panel {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 2.3fr) minmax(220px, 1fr);
-    gap: clamp(20px, 4vw, 64px);
+    /* 縮短照片與資訊之間的距離，將資訊往中央移 */
+    grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr);
+    gap: clamp(18px, 2.5vw, 34px);
     align-items: center;
     min-height: 240px;
     padding: 46px 24px 24px;
@@ -396,8 +405,7 @@ body.viewer-open {
     display: grid;
     grid-template-columns: 3em 1fr;
     gap: 12px;
-    border-bottom: 1px solid rgb(242 245 244 / 17%);
-    padding: 10px 0;
+    padding: 4px 0;
 }
 
 .viewer-meta dt { opacity: .6; }
@@ -423,12 +431,27 @@ body.viewer-open {
     font-size: 1.4rem;
     border: 1px solid rgb(242 245 244 / 50%);
     border-radius: 50%;
-    transition: color .2s, background .2s;
+    /* Hover 進出時立即換色，避免移開滑鼠後延遲 */
+    transition: none;
 }
 
-.viewer-controls button:hover {
-    background: var(--white);
+@media (hover: hover) and (pointer: fine) {
+    .viewer-controls button:not(:disabled):hover {
+        background: var(--lake);
+        border-color: var(--lake);
+        color: var(--deep);
+    }
+}
+
+.viewer-controls button:not(:disabled):active {
+    background: var(--lake);
+    border-color: var(--lake);
     color: var(--deep);
+}
+
+.viewer-controls button:disabled {
+    opacity: .4;
+    cursor: default;
 }
 
 #viewer-count {
@@ -442,6 +465,12 @@ body.viewer-open {
 /* 05. 響應式相簿 */
 
 @media (max-width: 768px) {
+    /* 手機版若要獨立調整 Back to home，修改下面兩個數值 */
+    .p2-page {
+        --back-x: 0px;
+        --back-y: 0px;
+    }
+
     .p2-main { padding: 0 4% 60px; }
 
     .p2-intro { padding: 28px 0 25px; }
@@ -460,18 +489,17 @@ body.viewer-open {
     }
 
     .p2-toolbar {
-        gap: 14px;
+        gap: 8px;
         top: calc(var(--bar, 64px) + 12px);
-        padding-right: 6px;
     }
 
-    .p2-filters { gap: 5px; }
+    .p2-filters { gap: 5px; padding-right: 6px; }
     .p2-filters button {
         font-size: clamp(.65rem, 2.55vw, .8rem);
         padding: 9px 5px;
         border-radius: 16px;
     }
-    #photo-count { font-size: .65rem; padding-left: 5px; }
+    #photo-count { font-size: .65rem; }
 
     /* 手機改為連續雙欄，寬圖與兩張小圖交錯 */
     .p2-gallery { --photo-gap: 8px; }

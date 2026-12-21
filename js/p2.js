@@ -260,7 +260,6 @@ function showPhoto(index) {
     $('#viewer-title').textContent = photo.title || photo.location || '旅行照片';
     setMeta('viewer-location', photo.location);
     setMeta('viewer-date', photo.date);
-    setMeta('viewer-category', categoryName(categoryKey(photo)));
     $('#viewer-description').textContent = photo.description || '';
     $('#viewer-count').textContent = (currentIndex + 1) + ' / ' + currentPhotos.length;
 
