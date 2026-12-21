@@ -149,12 +149,32 @@ function renderFilters() {
         ...keys.filter(key => !(key in CATEGORY_NAMES))
     ];
 
+    // 計算目前地區的每個分類張數，包含 All
+    const counts = new Map();
+    for (const photo of p2Photos) {
+        const key = categoryKey(photo);
+        counts.set(key, (counts.get(key) || 0) + 1);
+    }
+
     filters.replaceChildren();
     for (const key of ['all', ...ordered]) {
         const button = document.createElement('button');
         button.type = 'button';
         button.dataset.category = key;
-        button.textContent = key === 'all' ? 'All' : categoryName(key);
+        // 名稱與張數分別放在按鈕內，使用 Flex 讓張數靠齊右側
+        const label = key === 'all' ? 'All' : categoryName(key);
+        const count = key === 'all' ? p2Photos.length : (counts.get(key) || 0);
+
+        const name = document.createElement('span');
+        name.className = 'p2-filter-name';
+        name.textContent = label;
+
+        const number = document.createElement('span');
+        number.className = 'p2-filter-count';
+        number.textContent = String(count);
+
+        button.append(name, number);
+        button.setAttribute('aria-label', label + '，' + count + ' 張照片');
         button.setAttribute('aria-pressed', String(key === activeCategory));
         button.addEventListener('click', () => {
             activeCategory = key;
@@ -194,7 +214,6 @@ function renderP2Gallery() {
     currentPhotos = activeCategory === 'all' ? p2Photos
         : p2Photos.filter(photo => categoryKey(photo) === activeCategory);
 
-    $('#photo-count').textContent = currentPhotos.length + (currentPhotos.length === 1 ? ' photo' : ' photos');
     p2Gallery.replaceChildren();
     let collage;
 
