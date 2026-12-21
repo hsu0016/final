@@ -1,232 +1,103 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html>
 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Fragments.</title>
 
-<!--swiper-->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
-<script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
 
 <!--original-->
 <link href="css/final.css" rel="stylesheet" type="text/css">
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="js/main.js" defer></script>
-
 </head>
 
 
 <body id="gototop">
 
-<!--header-->
-<header>
 
+    <!--header-->
+<header>
+    
     <!--logo-->
     <div class="logo">
         <a href="index.html">Fragments.</a>
     </div>
-
+    
     <!--nav-->
     <nav></nav>
-
+    
     <!--menu-->
     <button class="menu" type="button"
-            aria-label="開啟選單" aria-expanded="false">
-
-        <svg xmlns="http://www.w3.org/2000/svg"
+            aria-label="開啟選單" aria-expanded="false" aria-controls="navigation">
+        
+            <svg xmlns="http://www.w3.org/2000/svg"
              viewBox="0 -960 960 960">
-
             <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"
                   fill="currentColor"/>
-
         </svg>
 
     </button>
 
 </header>
 
-
 <!--hero-->
 <div class="hero">
-
+    
     <!--隨機背景照片-->
     <div class="hero-photo">
-
-        <img id="hero-img" alt="Travel Photography">
-
+        <img hidden id="hero-img" alt="Travel Photography">
     </div>
-
+    
     <!--半透明遮罩-->
     <div class="hero-overlay"></div>
-
-
+    
     <!--主標題-->
     <div class="hero-title">
-
-        <p>PERSONAL TRAVEL ARCHIVE</p>
-
-        <h1>FRAGMENTS</h1>
-
-        <h2>of my journeys.</h2>
-
+       
+        <h1>WanderIng</h1>
+        <h2>ま ん ゆ う</h2>
     </div>
-
-
+    
     <!--下方資訊-->
     <div class="hero-bottom">
-
+        
         <!--左側-->
         <div class="hero-text">
-
-            <p>
-                Somewhere between<br>
-                the places I've been<br>
-                and the moments I remember.
-            </p>
-
-            <a href="#collection" class="explore">
-                Explore
+            
+            <a href="#regions" class="explore">
+                Follow the Steps
                 <span>↓</span>
             </a>
-
         </div>
-
-
+        
+        
         <!--右側照片資訊-->
         <div class="photo-caption">
-
             <p id="hero-region"></p>
-
             <p id="hero-date"></p>
-
         </div>
 
-    </div>
 
+    </div>
 </div>
+
 
 <!-- 地區介紹 -->
 <section id="regions"></section>
 
-<!-- JavaScript -->
-<script src="js/p1.js" defer></script>
-
-    <!--article-->
-    <article>
-
-        <!--裝入容器位置-->
-        <div class="content" id="content">
-
-            <p id="status">Loading...</p>
-
-        </div>
-
-
-        <!--html結構-->
-        <template id="card-template">
-
-            <!--card-->
-            <div class="card">
-
-                <!--地區文字介紹-->
-                <div class="card-text">
-
-                    <div class="number">
-
-                        <span data-field="sort"></span>
-                        /
-                        <span data-field="country"></span>
-
-                    </div>
-
-                    <h2 data-field="name_en"></h2>
-
-                    <h3 data-field="name"></h3>
-
-                    <p class="subtitle"
-                       data-field="subtitle"></p>
-
-                    <p class="days"
-                       data-field="days"></p>
-
-                    <p class="description"
-                       data-field="description"></p>
-
-                    <a class="album"
-                       data-field="page">
-                       View Album ↗
-                    </a>
-
-                </div>
-
-
-                <!--照片輪播-->
-                <div class="card-photo">
-
-                    <div class="swiper">
-
-                        <!--照片裝入位置-->
-                        <div class="swiper-wrapper"></div>
-
-                    </div>
-
-                    <!--下方圓點-->
-                    <div class="swiper-pagination"></div>
-
-                </div>
-
-
-                    <!--輪播控制-->
-                <div class="swiper-control">
-
-                    <div class="swiper-pagination"></div>
-
-                    <div class="arrow">
-
-                        <button class="prev"
-                                aria-label="上一張">
-                            ←
-                        </button>
-
-                        <button class="next"
-                                aria-label="下一張">
-                            →
-                        </button>
-
-                    </div>
-
-                </div>
-
-                </div>
-
-            </div>
-
-        </template>
-
-    </article>
-
-</section>
-
 
 <!--totop-->
 <div class="totopbt">
-
     <a href="#gototop">↑</a>
-
 </div>
 
 
 <!--footer-->
 <footer>
-
     <p>© 2026 Personal Photography</p>
-
 </footer>
 
 
 </body>
-
 </html>

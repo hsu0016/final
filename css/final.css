@@ -3,7 +3,8 @@
 ======================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&display=swap');
 
 /* ========================================
    02. 全域設定
@@ -40,17 +41,22 @@ body {
     padding: 0;
     background: var(--white);
     color: var(--deep);
-    font-family: var(--en-text), "Noto Sans TC", sans-serif;
+    font-family: "Montserrat", "Noto Sans TC", sans-serif;
     font-weight: 400;
     line-height: 1.6;
 }
 
-h1,h2,h3,h4,p{
+h1,
+h2,
+h3,
+h4,
+p {
     margin: 0;
     padding: 0;
 }
 
-ul,ol{
+ul,
+ol {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -83,215 +89,149 @@ button {
 }
 
 
-/* ========================================
-   03. Header 導覽列
-======================================== */
-
-#header {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    background: var(--white);
-    color: var(--deep);
-    z-index: 1000;
+/* 03. 導覽列 */
+:root {
+    --bar: 76px;
 }
 
+html {
+    scroll-padding-top: var(--bar);
+}
 
-/* 導覽列排列 */
-
-#header .menu,
-#header .navbar,
-#header .nav-container {
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 88%;
-    min-height: 85px;
-    margin: 0 auto;
+    height: var(--bar);
+    padding: 0 6%;
+    background: #f2f5f4c7;
 }
 
-
-/* 網站 Logo */
-
-#header .logo {
-    font-family: var(--en-title);
-    font-size: 2rem;
-    font-weight: 600;
+.logo {
+    font: 600 2rem/1 var(--en-title);
     letter-spacing: -.04em;
-    white-space: nowrap;
 }
 
-#header .logo img {
-    width: 150px;
-}
-
-
-/* 導覽選單 */
-
-#header nav,
-#header .nav-links {
+header nav {
     display: flex;
     align-items: center;
-    gap: 3vw;
+    gap: 6vw;
+    font-size: 1rem;
+
 }
 
-#header nav a,
-#header .nav-links a {
-    font-size: .85rem;
-    font-weight: 400;
-    letter-spacing: .04em;
-}
-
-#header nav a:hover,
-#header .nav-links a:hover {
+header nav a:hover {
     color: var(--lake);
+
+    
 }
 
 
-/* 導覽列相簿按鈕 */
 
-#header .album-btn,
-#header .nav-btn {
-    padding: 10px 22px;
-    border: 1px solid var(--deep);
-    border-radius: 40px;
-    font-size: .8rem;
-    white-space: nowrap;
+.menu {
+    display: none;
 }
 
-#header .album-btn:hover,
-#header .nav-btn:hover {
+/* 04. 首頁照片與遮罩 */
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: calc(100vh - var(--bar));
+    min-height: calc(100svh - var(--bar));
+    padding: 6vw 6% 4vw;
     color: var(--white);
     background: var(--deep);
 }
 
+.hero-photo,
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
 
-/* ========================================
-   04. Hero 首頁主視覺
-======================================== */
-
-.hero {
-    position: relative;
+#hero-img {
     width: 100%;
-    padding: 5vw 6% 8vw;
-    background: var(--white);
-    color: var(--deep);
-}
-
-
-/* 主標題 */
-
-.hero h1,
-.hero-title {
-    font-family: var(--en-title);
-    font-size: 15vw;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -.065em;
-    text-align: center;
-    text-transform: uppercase;
-}
-
-
-/* 主標題下方文字 */
-
-.hero-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 24px 0;
-}
-
-.hero-info p {
-    font-size: .8rem;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-
-
-/* 首頁大圖 */
-
-.hero-image {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 65vh;
+    height: 100%;
     object-fit: cover;
-    object-position: center;
 }
 
-
-/* 大圖下方照片資訊 */
-
-.hero-caption {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 16px;
-    font-size: .75rem;
-    letter-spacing: .08em;
+#hero-img[hidden] {
+    display: none;
 }
 
-
-/* ========================================
-   05. Selected Journeys
-======================================== */
-
-.journeys {
-    width: 100%;
-    padding: 6vw 6% 2vw;
-    background: var(--white);
-    color: var(--deep);
+.hero-overlay {
+    z-index: -1;
+    background: linear-gradient(#031b2033, #031b2066 55%, #031b20bd);
 }
 
+/* 05. 主標題與照片資訊 */
+.hero-title {
+    align-self: center;
+    text-align: center;
+    padding: 3rem 0;
+}
 
-/* 章節標題 */
+.hero-title p,
+.photo-caption {
+    font-size: clamp(.65rem, 1vw, .85rem);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
 
-.journeys-title,
-.section-title {
-    font-family: var(--en-title);
-    font-size: clamp(3rem, 6vw, 8rem);
-    font-weight: 400;
-    line-height: 1.1;
+.hero-title h1 {
+    font: 400 12vw/1.1 var(--en-title);
     letter-spacing: -.05em;
 }
 
+.hero-title h2 {
+    font: italic 400 clamp(1.75rem, 4vw, 5rem)/1 var(--en-title);
+    font-family: "Zen Antique Soft", serif;
+}
 
-/* 章節說明 */
+.hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: .85rem;
+}
 
-.journeys-description {
-    max-width: 550px;
-    margin-top: 24px;
-    font-family: var(--zh-text);
-    font-size: .95rem;
-    font-weight: 300;
+.explore {
+    margin-top: 1.5rem;
+    padding: 10px 24px;
+    border: 1px solid var(--white);
+    border-radius: 40px;
+    color: var(--white);
+    background: transparent;
+    transition: background-color .25s, color .25s;
+}
+
+.explore:hover,
+.explore:focus-visible {
+    color: var(--deep);
+    background: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explore { transition: none; }
+}
+
+.explore span {
+    margin-left: 1em;
+}
+
+.photo-caption {
+    text-align: right;
     line-height: 2;
 }
 
-
-/* 分隔線 */
-
-.journeys hr {
-    margin: 40px 0 0;
-    border: none;
-    border-top: 1px solid var(--lake);
-}
-
-
-/* ========================================
-   06. 地區介紹
-======================================== */
-
-#regions {
-    width: 100%;
-}
-
-
+/* 06. 地區介紹 */
 /* 地區整體排列 */
 
 .region {
@@ -318,7 +258,7 @@ button {
 /* 地區文字區域 */
 
 .region-info {
-    width: 38%;
+    width: 34%;
     min-width: 0;
 }
 
@@ -338,8 +278,8 @@ button {
 
 .region-info h2 {
     margin: 18px 0;
-    font-family: var(--en-title);
-    font-size: 6vw;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 4vw;
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -.055em;
@@ -409,407 +349,148 @@ button {
 }
 
 
-/* ========================================
-   07. 照片輪播
-======================================== */
-
-/* 輪播整體範圍 */
-
+/* 07. 相片輪播，中央照片寬度為整區的 72% */
 .slider {
-    width: 56%;
+    width: 60%;
     min-width: 0;
 }
 
-
-/* 照片外框 */
-
-.slider-image {
+.stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 12px;
+    aspect-ratio: 100 / 48;
     touch-action: pan-y pinch-zoom;
+    user-select: none;
+    cursor: grab;
+    isolation: isolate;
+    overflow: clip;
+    overflow-clip-margin: 18px;
 }
 
+.stage:active { cursor: grabbing; }
+.stage.single { cursor: default; }
 
-/* 輪播照片 */
-
-.slider-image img {
-    width: 100%;
+.stage img {
+    position: absolute;
+    top: 0;
+    left: 14%;
+    width: 65%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    border-radius: 10px;
+    pointer-events: none;
 }
 
+.stage img.front {
+    box-shadow: 0 14px 14px -10px rgb(3 27 32 / 45%);
+}
 
-/* 照片下方控制列 */
+#kyoto .front {
+    box-shadow: 0 14px 18px -8px rgb(0 0 0 / 65%);
+}
 
-.slider-control {
+.dots {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 18px;
 }
 
-
-/* 照片張數 */
-
-.slider-count {
-    font-family: var(--en-text);
-    font-size: .8rem;
-    font-weight: 400;
-    letter-spacing: .12em;
+.dots button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 36px;
 }
 
+.dots button::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    opacity: .55;
+}
 
-/* 播放及暫停按鈕 */
+.dots button:hover::before,
+.dots button[aria-current="true"]::before {
+    background: currentColor;
+    opacity: 1;
+}
 
-.play {
-    min-width: 44px;
-    min-height: 44px;
-    font-family: var(--zh-text);
-    font-size: .8rem;
-    font-weight: 400;
+.dots button[aria-current="true"]::before {
+    width: 11px;
+    height: 11px;
+}
+
+/* 08. 頁尾與回頂端 */
+.totopbt,
+footer {
+    background: var(--deep);
+    color: var(--white);
+    text-align: center;
+}
+
+.totopbt {
+    padding-top: 36px;
+}
+
+.totopbt a {
+    width: 44px;
+    line-height: 42px;
+    border: 1px solid;
+    border-radius: 50%;
+}
+
+footer {
+    padding: 24px 6% 36px;
+    font-size: .75rem;
     letter-spacing: .08em;
 }
 
-.play:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
-
-
-/* ========================================
-   08. Footer 頁尾
-======================================== */
-
-footer {
-    width: 100%;
-    padding: 6vw 6% 3vw;
-    background: var(--deep);
-    color: var(--white);
-}
-
-
-/* 頁尾主要內容 */
-
-.footer-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 40px;
-}
-
-
-/* 頁尾 Logo */
-
-.footer-logo {
-    font-family: var(--en-title);
-    font-size: 4rem;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: -.05em;
-}
-
-
-/* 頁尾文字 */
-
-.footer-text {
-    margin-top: 20px;
-    font-family: var(--zh-text);
-    font-size: .85rem;
-    font-weight: 300;
-    line-height: 2;
-}
-
-
-/* 頁尾選單 */
-
-.footer-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.footer-nav a {
-    font-size: .85rem;
-    letter-spacing: .05em;
-}
-
-.footer-nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: 5px;
-}
-
-
-/* 版權資訊 */
-
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 60px;
-    padding-top: 24px;
-    border-top: 1px solid var(--lake);
-    font-size: .75rem;
-    letter-spacing: .06em;
-}
-
-
-/* ========================================
-   09. RWD 平板
-======================================== */
-
-@media (max-width: 1024px) {
-
-    /* Header */
-
-    #header .menu,
-    #header .navbar,
-    #header .nav-container {
-        min-height: 75px;
-    }
-
-    #header .logo {
-        font-size: 1.8rem;
-    }
-
-    #header nav,
-    #header .nav-links {
-        gap: 2.5vw;
-    }
-
-    #header nav a,
-    #header .nav-links a {
-        font-size: .75rem;
-    }
-
-
-    /* Hero */
-
-    .hero-image img {
-        height: 55vh;
-    }
-
-
-    /* 地區介紹 */
-
-    .region {
-        gap: 5%;
-        padding: 9vw 6%;
-    }
-
-    .region-info {
-        width: 40%;
-    }
-
-    .region-info h3 {
-        font-size: 1.05rem;
-    }
-
-    .region-description {
-        font-size: .9rem;
-    }
-
-
-    /* 照片輪播 */
-
-    .slider {
-        width: 55%;
-    }
-
-}
-
-
-/* ========================================
-   10. RWD 手機
-======================================== */
-
+/* 09. 手機與平板 */
 @media (max-width: 768px) {
+    :root { --bar: 64px; }
 
-    /* Header */
+    .logo { font-size: 1.7rem; }
 
-    #header .menu,
-    #header .navbar,
-    #header .nav-container {
-        width: 88%;
-        min-height: 65px;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 12px 0;
+    .menu {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
     }
 
-    #header .logo {
-        font-size: 1.6rem;
+    .menu svg { width: 28px; }
+
+    header nav {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        padding: 16px 6% 28px;
+        background: var(--white);
+        flex-direction: column;
+        gap: 20px;
     }
 
-    #header .logo img {
-        width: 110px;
-    }
+    header nav.open { display: flex; }
 
-    #header nav,
-    #header .nav-links {
-        gap: 16px;
-        flex-wrap: wrap;
-    }
-
-    #header nav a,
-    #header .nav-links a {
-        font-size: .7rem;
-    }
-
-    #header .album-btn,
-    #header .nav-btn {
-        padding: 8px 14px;
-        font-size: .7rem;
-    }
-
-
-    /* Hero */
-
-    .hero {
-        padding: 10vw 6% 15vw;
-    }
-
-    .hero h1,
-    .hero-title {
-        font-size: 14.5vw;
-    }
-
-    .hero-info {
-        margin: 16px 0;
-    }
-
-    .hero-info p {
-        font-size: .65rem;
-    }
-
-    .hero-image {
-        border-radius: 8px;
-    }
-
-    .hero-image img {
-        height: 50vh;
-    }
-
-    .hero-caption {
-        margin-top: 12px;
-        font-size: .65rem;
-    }
-
-
-    /* Selected Journeys */
-
-    .journeys {
-        padding: 12vw 6% 4vw;
-    }
-
-    .journeys-title,
-    .section-title {
-        font-size: 11vw;
-    }
-
-    .journeys-description {
-        margin-top: 18px;
-        font-size: .85rem;
-    }
-
-
-    /* 地區介紹 */
+    .hero { padding-bottom: 36px; }
+    .hero-bottom { font-size: .72rem; }
+    .photo-caption { letter-spacing: .04em; }
 
     .region,
     #kyoto {
         flex-direction: column;
-        align-items: flex-start;
         gap: 32px;
         padding: 60px 6%;
     }
 
-    .region-info {
-        width: 100%;
-    }
+    .region-info,
+    .slider { width: 100%; }
 
-    .region-number {
-        font-size: .7rem;
-    }
-
-    .region-info h2 {
-        margin: 14px 0;
-        font-size: 13vw;
-    }
-
-    .region-info h3 {
-        font-size: 1rem;
-    }
-
-    .region-date {
-        margin: 16px 0;
-        font-size: .7rem;
-    }
-
-    .region-description {
-        max-width: 100%;
-        font-size: .9rem;
-    }
-
-    .region-info .album-btn {
-        margin-top: 24px;
-        padding: 12px 22px;
-        font-size: .8rem;
-    }
-
-
-    /* 照片輪播 */
-
-    .slider {
-        width: 100%;
-    }
-
-    .slider-image {
-        border-radius: 8px;
-    }
-
-    .slider-control {
-        margin-top: 8px;
-    }
-
-    .slider-count,
-    .play {
-        font-size: .7rem;
-    }
-
-
-    /* Footer */
-
-    footer {
-        padding: 60px 6% 30px;
-    }
-
-    .footer-content {
-        flex-direction: column;
-        gap: 32px;
-    }
-
-    .footer-logo {
-        font-size: 3rem;
-    }
-
-    .footer-text {
-        font-size: .8rem;
-    }
-
-    .footer-nav {
-        gap: 10px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        margin-top: 40px;
-        font-size: .65rem;
-    }
-
+    .region-info h2 { font-size: 13vw; }
+    .region-info h3 { font-size: 1rem; }
+    .region-description { max-width: none; }
+    .stage img { border-radius: 8px; }
 }
