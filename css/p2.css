@@ -488,8 +488,8 @@ body.viewer-open {
 @media (max-width: 768px) {
     /* 手機版若要獨立調整 Back to home，修改下面兩個數值 */
     .p2-page {
-        --back-x: 0px;
-        --back-y: 0px;
+        --back-x: -20px;
+        --back-y: -4px;
     }
 
     .p2-main { padding: 0 4% 60px; }
@@ -505,8 +505,8 @@ body.viewer-open {
 
     /* 手機亦保留左側直排分類，減少側欄寬度供照片使用 */
     .p2-collection {
-        grid-template-columns: clamp(116px, 30vw, 160px) minmax(0, 1fr);
-        column-gap: 10px;
+        grid-template-columns: clamp(108px, 28vw, 150px) minmax(0, 1fr);
+        column-gap: 8px;
     }
 
     .p2-toolbar {
@@ -514,11 +514,16 @@ body.viewer-open {
         top: calc(var(--bar, 64px) + 12px);
     }
 
-    .p2-filters { gap: 5px; padding-right: 6px; }
+    .p2-filters { 
+    
+        gap: 5px; padding-right: 4px; 
+        border-right: none;
+    }
+
     .p2-filters button {
         font-size: clamp(.72rem, 2.8vw, .86rem);
         gap: 4px;
-        padding: 9px 5px;
+        padding: 7px 5px;
         border-radius: 16px;
     }
     .p2-filter-count { padding: 1px 3px; }
@@ -528,7 +533,7 @@ body.viewer-open {
     .p2-gallery .p2-collage {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: none;
-        grid-auto-rows: clamp(85px, 29vw, 220px);
+        grid-auto-rows: clamp(89px, 31vw, 220px);
         aspect-ratio: auto;
     }
 
@@ -571,4 +576,6 @@ body.viewer-open {
         animation: none !important;
         scroll-behavior: auto !important;
     }
+
+    
 }
