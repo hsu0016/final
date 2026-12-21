@@ -78,8 +78,8 @@ function initRegions() {
         template.innerHTML = `
             <section class="region">
                 <div class="region-info">
-                    <p class="region-number"
-                       data-field="number"></p>
+                    <p class="region-country"
+                       data-field="country"></p>
                     <h2 data-field="name_en"></h2>
                     <h3 data-field="heading"></h3>
                     <p class="region-date"
@@ -140,7 +140,6 @@ function initRegions() {
             // 整理地區文字
             const fields = {
                 ...region,
-                number: pad(region.sort) + ' / ' + region.country,
                 heading: [
                     region.subtitle
                 ].filter(Boolean).join(' — ')
@@ -347,12 +346,6 @@ function isSelected(value) {
         String(value).trim().toLowerCase()
     );
 }
-// 數字補零，例如 1 → 01
-
-function pad(value) {
-    return String(value).padStart(2, '0');
-}
-
 // 首頁互動：滑鼠移入、觸控點按或鍵盤聚焦
 function initHeroMotion() {
     const hero = document.querySelector('.hero');
