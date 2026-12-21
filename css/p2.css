@@ -5,8 +5,8 @@
 
 .p2-page {
     /* Back to home 的位置調整：正值往右／往下，負值往左／往上 */
-    --back-x: 0px;
-    --back-y: 0px;
+    --back-x: -60px;
+    --back-y: -4px;
 
     background: var(--deep);
     color: var(--white);
@@ -113,7 +113,7 @@
     align-items: stretch;
     gap: 8px;
     padding-right: 12px;
-    border-right: 1px solid rgb(242 245 244 / 22%);
+    border-right: 1px solid var(--lake);
 }
 
 .p2-filters button {
@@ -126,7 +126,7 @@
     padding: 10px 13px;
     text-align: left;
     border-radius: 30px;
-    border: 1px solid transparent;
+    border: 1.4px solid transparent;
     font-family: var(--en-text);
     font-size: .98rem;
     white-space: normal;
