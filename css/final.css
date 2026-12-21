@@ -169,7 +169,8 @@ header nav a:hover {
 
 .hero-overlay {
     z-index: -1;
-    background: linear-gradient(#031b2033, #031b2066 55%, #031b20bd);
+    background: linear-gradient(
+        rgb(3 27 32 / 38%), rgb(3 27 32 / 56%) 55%, rgb(3 27 32 / 60%));
 }
 
 /* 照片保持原位，只有標題上下移動 */
@@ -184,7 +185,7 @@ header nav a:hover {
     text-shadow: 0 2px 14px rgb(3 27 32 / 45%);
 }
 
-.hero.revealed .hero-overlay { opacity: .48; }
+.hero.revealed .hero-overlay { opacity: 1; }
 
 .hero.revealed .hero-title {
     transform: translateY(0);
@@ -318,11 +319,11 @@ header nav a:hover {
 }
 
 
-/* 中文地名與副標題 */
+/* 副標題 */
 
 .region-info h3 {
     font-family: var(--zh-title);
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-weight: 400;
     line-height: 1.6;
     letter-spacing: .08em;
@@ -332,7 +333,7 @@ header nav a:hover {
 /* 旅行日期 */
 
 .region-date {
-    margin: 20px 0;
+    margin: 10px 0;
     font-family: var(--en-text);
     font-size: .8rem;
     font-weight: 400;
@@ -479,9 +480,10 @@ footer {
 .totopbt a {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--white);
+    font-size: 1.5rem;
+    width: 53px;
+    height: 53px;
+    border: 1.2px solid var(--white);
     border-radius: 50%;
     color: var(--white);
     background: var(--deep);

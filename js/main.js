@@ -1,7 +1,7 @@
 // 首頁大圖只從這份清單隨機抽取。使用 photos 工作表的 id，無須副檔名。
 const HERO_IDS = ['fukuoka_05', 'fukuoka_10', 'fukuoka_11', 'kyoto_05', 'kyoto_07', 'kyoto_08', 'kyoto_10', 'kyoto_18', 'kyoto_22', 'vienna_05', 'vienna_07', 'vienna_11'];
 const AUTO_MS = 6000;
-const SLIDE_MS = 650;
+const SLIDE_MS = 1000;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 // 資料來源
@@ -393,11 +393,11 @@ function initHeroMotion() {
             opacity: getComputedStyle(title).opacity
         }], timing);
 
-        // 原圖 → 染色 → 逐漸變淺。遮罩不位移。
-        const colors = [{opacity: shade}];
-        if (show) colors.push({opacity: Math.max(shade, .86), offset: .36});
-        colors.push({opacity: getComputedStyle(overlay).opacity});
-        overlay.animate(colors, timing);
+        // 遮罩與標題同步淡入、淡出，停留期間維持深色
+        overlay.animate([
+            {opacity: shade},
+            {opacity: getComputedStyle(overlay).opacity}
+        ], timing);
     }
     function enter(e) {
         if (e.pointerType !== 'mouse' || hovered) return;
