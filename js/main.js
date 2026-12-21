@@ -1,594 +1,568 @@
-// =========================================
-// 設定區
-// =========================================
+// ==============================
+// 資料來源
+// ==============================
+
+// 填入 Google Apps Script 部署網址
+// 留空則使用 data/travel.json
 
 const API_URL = 'https://script.google.com/macros/s/AKfycbxoi1RRB44DWN6ppxnOFdn9h2VW2KGGREyJ9Jnl-6aG9V9rRpkPby0Ocy-T-NSjuL7WnA/exec';
 
 
-// =========================================
+// ==============================
 // 功能一：載入導覽列
-// =========================================
+// ==============================
 
-function initMenu(){
+async function initMenu() {
 
-    const menu = document.querySelector('.menu');
-    const nav = document.querySelector('nav');
+    const header = document.querySelector('#header');
 
-    if(!menu || !nav) return;
+    if (!header) return;
+
+    try {
+
+        const res = await fetch('nav.html');
+
+        if (!res.ok) {
+            throw new Error('nav.html 載入失敗');
+        }
+
+        header.innerHTML = await res.text();
+
+    } catch (err) {
+
+        console.error(err);
+        header.textContent = '導覽列載入失敗';
+
+    }
+}
 
 
-    // 載入nav.html
+// ==============================
+// 功能二：建立地區介紹
+// ==============================
 
-    fetch('nav.html')
+function initRegions() {
 
-        .then(res => {
+    const container = document.querySelector('#regions');
 
-            if(!res.ok){
-                throw new Error('nav.html載入失敗');
+    if (!container) return;
+
+    let template = document.querySelector('#region-template');
+
+
+    // 建立地區 HTML 結構
+    if (!template) {
+
+        template = document.createElement('template');
+
+        template.innerHTML = `
+
+            <section class="region">
+
+                <div class="region-info">
+
+                    <p class="region-number"
+                       data-field="number"></p>
+
+                    <h2 data-field="name_en"></h2>
+
+                    <h3 data-field="heading"></h3>
+
+                    <p class="region-date"
+                       data-field="days"></p>
+
+                    <p class="region-description"
+                       data-field="description"></p>
+
+                    <a class="album-btn" href="p2.html">
+                        View Album ↗
+                    </a>
+
+                </div>
+
+                <div class="slider">
+
+                    <div class="slider-image">
+                        <img alt="">
+                    </div>
+
+                    <div class="slider-control">
+
+                        <span class="slider-count"></span>
+
+                        <button type="button" class="play">
+                            暫停
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        `;
+    }
+
+
+    // 讀取資料
+    async function loadData() {
+
+        container.textContent = '正在載入旅行照片…';
+
+        try {
+
+            const res = await fetch(
+                API_URL.trim() || 'data/travel.json'
+            );
+
+            if (!res.ok) {
+                throw new Error('HTTP ' + res.status);
             }
 
-            return res.text();
+            const data = await res.json();
 
-        })
+            if (
+                !Array.isArray(data.regions) ||
+                !Array.isArray(data.photos)
+            ) {
+                throw new Error('資料格式錯誤');
+            }
 
-        .then(data => {
+            render(data.regions, data.photos);
 
-            nav.innerHTML = data;
-
-        })
-
-        .catch(err => {
+        } catch (err) {
 
             console.error(err);
 
-        });
-
-
-    // 手機版選單
-
-    menu.addEventListener('click', () => {
-
-        nav.classList.toggle('open');
-
-        menu.setAttribute(
-            'aria-expanded',
-            nav.classList.contains('open')
-        );
-
-    });
-
-
-    // 點擊連結後關閉選單
-
-    nav.addEventListener('click', () => {
-
-        nav.classList.remove('open');
-
-        menu.setAttribute('aria-expanded', 'false');
-
-    });
-
-}
-
-
-// =========================================
-// 功能二：Google Sheet 地區資料
-// =========================================
-
-function initCards(){
-
-    const container = document.querySelector('#content');
-
-    const template = document.querySelector('#card-template');
-
-
-    // 這一頁沒有卡片區塊就結束
-
-    if(!container || !template) return;
-
-
-    let allData = [];
-
-    let allPhotos = [];
-
-
-    // ---------- 抓資料（只抓一次）----------
-
-async function loadData(){
-
-    try{
-
-        const res = await fetch(API_URL);
-
-        if(!res.ok){
-
-            throw new Error('API載入失敗');
+            container.textContent = API_URL.trim()
+                ? '資料載入失敗，請檢查部署網址及存取權限。'
+                : '請確認 data/travel.json 存在，並使用 Live Server 開啟網頁。';
 
         }
-
-
-        const data = await res.json();
-
-
-        // 讀取工作表
-
-        allData = data.regions;
-
-        allPhotos = data.photos;
-
-
-        // 地區排序
-
-        allData.sort((a,b) => a.sort - b.sort);
-
-
-        // 首頁隨機大圖
-
-        initHero(allPhotos, allData);
-
-
-        // 下方地區展示
-
-        render();
-
-
-    }catch(err){
-
-        container.textContent =
-            '資料載入失敗，請稍後再試';
-
-        console.error(err);
-
     }
 
-}
+
+    // 將資料放入網頁
+    function render(regions, photos) {
+
+        container.replaceChildren();
+
+        // 地區排序
+        regions.sort((a, b) => a.sort - b.sort);
+
+        regions.forEach(region => {
+
+            // 篩選該地區的輪播照片
+            const slides = photos.filter(photo =>
+
+                photo.region === region.region &&
+                isSelected(photo.featured) &&
+                safeUrl(photo.src)
+
+            ).sort((a, b) => a.slide_order - b.slide_order);
 
 
-    // ---------- 畫出地區卡片 ----------
-
-    function render(){
-
-        container.innerHTML = '';
-
-
-        if(allData.length === 0){
-
-            container.textContent = '目前沒有旅遊資料';
-
-            return;
-
-        }
-
-
-        allData.forEach(en => {
-
+            // 複製地區模板
             const card = template.content.cloneNode(true);
 
+            const section = card.querySelector('.region');
 
-            // 設定地區id
-
-            const cardBox = card.querySelector('.card');
-
-            cardBox.id = en.region;
+            section.id = region.region;
 
 
-            // ---------- 填入文字資料 ----------
+            // 整理地區文字
+            const fields = {
 
+                ...region,
+
+                number: pad(region.sort) + ' / ' + region.country,
+
+                heading: [
+                    region.name,
+                    region.subtitle
+                ].filter(Boolean).join(' — ')
+
+            };
+
+
+            // 填入文字
             card.querySelectorAll('[data-field]').forEach(el => {
 
-                const value = en[el.dataset.field] ?? '';
-
-
-                if(el.tagName === 'A'){
-
-                    // 有內頁才顯示按鈕
-
-                    if(value){
-
-                        el.href = safeUrl(value);
-
-                    }else{
-
-                        el.remove();
-
-                    }
-
-                }else if(el.dataset.field === 'sort'){
-
-                    // 地區編號改為01、02、03
-
-                    el.textContent =
-                        String(value).padStart(2,'0');
-
-                }else{
-
-                    el.textContent = value;
-
-                }
+                el.textContent = fields[el.dataset.field] ?? '';
 
             });
 
 
-            // ---------- 篩選輪播照片 ----------
+            // 只有京都可以進入第二頁
+            if (region.region !== 'kyoto') {
 
-            const photos = allPhotos
-
-                .filter(photo =>
-                    photo.region === en.region &&
-                    photo.featured === true
-                )
-
-                .sort((a,b) =>
-                    a.slide_order - b.slide_order
-                );
-
-
-            // ---------- 加入照片 ----------
-
-            const wrapper =
-                card.querySelector('.swiper-wrapper');
-
-
-            photos.forEach(photo => {
-
-                const slide = document.createElement('div');
-
-                slide.classList.add('swiper-slide');
-
-
-                const img = document.createElement('img');
-
-                img.src = safeUrl(photo.src);
-
-                img.alt = photo.title || en.name;
-
-
-                slide.appendChild(img);
-
-                wrapper.appendChild(slide);
-
-            });
-
-
-            // ---------- 找出封面照片 ----------
-
-            let coverIndex = photos.findIndex(photo =>
-                photo.id === en.cover
-            );
-
-            if(coverIndex < 0){
-
-                coverIndex = 0;
+                card.querySelector('.album-btn').remove();
 
             }
 
 
-            // ---------- 將卡片加入網頁 ----------
+            // 建立照片輪播
+            const slider = card.querySelector('.slider');
 
             container.appendChild(card);
 
+            if (slides.length) {
 
-            // ---------- 啟動輪播 ----------
+                initSlider(slider, slides, region);
 
-            if(photos.length > 0){
+            } else {
 
-                initSwiper(cardBox, coverIndex);
+                slider.textContent = '這個地區還沒有輪播照片';
 
             }
 
         });
 
 
-        // 從其他頁面返回指定地區
+        if (!regions.length) {
 
-        if(window.location.hash){
-
-            const target = document.getElementById(
-                window.location.hash.slice(1)
-            );
-
-            if(target){
-
-                target.scrollIntoView();
-
-            }
+            container.textContent = '目前沒有地區資料';
 
         }
+
+
+        // 從第二頁返回首頁時定位
+        const target = document.getElementById(
+            location.hash.slice(1)
+        );
+
+        if (target && container.contains(target)) {
+
+            target.scrollIntoView();
+
+        }
+    }
+
+    loadData();
+}
+
+
+// ==============================
+// 功能三：照片輪播與動畫
+// ==============================
+
+function initSlider(slider, slides, region) {
+
+    const frame = slider.querySelector('.slider-image');
+    const image = frame.querySelector('img');
+    const count = slider.querySelector('.slider-count');
+    const play = slider.querySelector('.play');
+
+
+    // ------------------------------
+    // 動畫設定
+    // ------------------------------
+
+    const interval = 6000;      // 輪播間隔
+    const fadeDuration = 1000;   // 淡入時間
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+
+    // 移除舊版 HTML 的左右箭頭
+    slider.querySelectorAll('.prev, .next').forEach(button => {
+
+        button.remove();
+
+    });
+
+
+    // 設定封面照片
+    let current = slides.findIndex(
+        photo => photo.id === region.cover
+    );
+
+    if (current < 0) current = 0;
+
+
+    // ------------------------------
+    // 切換照片
+    // ------------------------------
+
+    function showPhoto(step) {
+
+        current = (current + step + slides.length) % slides.length;
+
+        const photo = slides[current];
+
+        image.src = safeUrl(photo.src);
+
+        image.alt = photo.title ||
+            region.name + '旅行照片 ' + (current + 1);
+
+        count.textContent =
+            pad(current + 1) + ' / ' + pad(slides.length);
 
     }
 
 
-    loadData();
+    // ------------------------------
+    // 照片淡入動畫
+    // ------------------------------
 
-}
+    image.addEventListener('load', () => {
+
+        if (!reducedMotion.matches) {
+
+            image.animate(
+
+                [
+                    { opacity: 0 },
+                    { opacity: 1 }
+                ],
+
+                {
+                    duration: fadeDuration,
+                    easing: 'ease-out'
+                }
+
+            );
+
+        }
+
+    });
 
 
-// =========================================
-// 功能三：3D Swiper照片輪播
-// =========================================
-
-function initSwiper(cardBox, coverIndex){
-
-    const swiper = cardBox.querySelector('.swiper');
-
-    const pagination =
-        cardBox.querySelector('.swiper-pagination');
+    // 顯示第一張照片
+    showPhoto(0);
 
 
-    if(typeof Swiper === 'undefined'){
+    // 只有一張照片時不需要輪播
+    if (slides.length === 1) {
 
-        console.error('Swiper載入失敗');
-
+        play.remove();
         return;
 
     }
 
 
-    new Swiper(swiper, {
+    // ------------------------------
+    // 自動輪播
+    // ------------------------------
 
-        // 指定封面照片
-
-        initialSlide:coverIndex,
-
-
-        // 循環播放
-
-        loop:true,
+    let timer;
+    let visible = false;
+    let hovering = false;
+    let paused = reducedMotion.matches;
 
 
-        // 使用3D輪播效果
+    function updateTimer() {
 
-        effect:'coverflow',
+        clearInterval(timer);
 
+        play.textContent = paused ? '播放' : '暫停';
 
-        // 目前播放的照片置中
+        if (
+            visible &&
+            !paused &&
+            !hovering &&
+            !document.hidden
+        ) {
 
-        centeredSlides:true,
+            timer = setInterval(() => {
 
+                showPhoto(1);
 
-        // 同時顯示中間及左右部分照片
+            }, interval);
 
-        slidesPerView:1.6,
+        }
 
-
-        // 滑鼠拖曳效果
-
-        grabCursor:true,
-
-
-        // 點擊左右照片切換
-
-        slideToClickedSlide:true,
-
-
-        // 切換速度
-
-        speed:900,
+    }
 
 
-        // 3D效果設定
+    // 手動換圖後重新計時
+    function move(step) {
 
-        coverflowEffect:{
+        showPhoto(step);
+        updateTimer();
 
-            rotate:12,
-
-            stretch:35,
-
-            depth:120,
-
-            modifier:1,
-
-            slideShadows:false
-
-        },
+    }
 
 
-        // 自動播放
+    // ------------------------------
+    // 播放與暫停按鈕
+    // ------------------------------
 
-        autoplay:{
+    play.addEventListener('click', () => {
 
-            delay:5000,
+        paused = !paused;
 
-            disableOnInteraction:false,
+        updateTimer();
 
-            pauseOnMouseEnter:true
-
-        },
-
-
-        // 下方圓點
-
-        pagination:{
-
-            el:pagination,
-
-            type:'bullets',
-
-            clickable:true
-
-        },
+    });
 
 
-        // 不同螢幕尺寸
+    // ------------------------------
+    // 滑鼠移入時暫停
+    // ------------------------------
 
-        breakpoints:{
+    frame.addEventListener('pointerenter', event => {
 
-            0:{
+        hovering = event.pointerType === 'mouse';
 
-                slidesPerView:1.4
+        updateTimer();
 
-            },
+    });
 
-            768:{
 
-                slidesPerView:1.5
+    frame.addEventListener('pointerleave', () => {
 
-            },
+        hovering = false;
 
-            1200:{
+        updateTimer();
 
-                slidesPerView:1.6
+    });
 
-            }
+
+    // ------------------------------
+    // 鍵盤左右方向鍵
+    // ------------------------------
+
+    frame.tabIndex = 0;
+
+    frame.setAttribute('role', 'group');
+
+    frame.setAttribute(
+        'aria-label',
+        region.name + '照片，可用左右方向鍵切換'
+    );
+
+
+    frame.addEventListener('keydown', event => {
+
+        if (
+            event.key !== 'ArrowLeft' &&
+            event.key !== 'ArrowRight'
+        ) return;
+
+        event.preventDefault();
+
+        move(event.key === 'ArrowRight' ? 1 : -1);
+
+    });
+
+
+    // ------------------------------
+    // 手機左右滑動
+    // ------------------------------
+
+    let startX;
+
+    frame.addEventListener('pointerdown', event => {
+
+        if (
+            event.pointerType !== 'touch' ||
+            !event.isPrimary
+        ) return;
+
+        startX = event.clientX;
+
+        frame.setPointerCapture(event.pointerId);
+
+    });
+
+
+    frame.addEventListener('pointerup', event => {
+
+        if (startX == null || !event.isPrimary) return;
+
+        const distance = event.clientX - startX;
+
+        startX = null;
+
+        if (Math.abs(distance) >= 40) {
+
+            move(distance < 0 ? 1 : -1);
 
         }
 
     });
 
+
+    frame.addEventListener('pointercancel', () => {
+
+        startX = null;
+
+    });
+
+
+    // ------------------------------
+    // 照片進入畫面才開始輪播
+    // ------------------------------
+
+    const observer = new IntersectionObserver(entries => {
+
+        visible = entries[0].isIntersecting;
+
+        updateTimer();
+
+    });
+
+    observer.observe(slider);
+
+
+    // 切換瀏覽器分頁時暫停輪播
+    document.addEventListener(
+        'visibilitychange',
+        updateTimer
+    );
+
 }
 
 
-// =========================================
-// 共用工具：檢查網址
-// =========================================
+// ==============================
+// 共用工具
+// ==============================
 
-function safeUrl(url){
+// 確認照片網址
+function safeUrl(url) {
 
-    if(!url) return '#';
+    if (!url) return '';
 
-    try{
+    try {
 
         const u = new URL(url, document.baseURI);
 
-        return ['http:','https:'].includes(u.protocol)
+        return ['http:', 'https:'].includes(u.protocol)
             ? u.href
-            : '#';
+            : '';
 
-    }catch{
+    } catch {
 
-        return '#';
+        return '';
 
     }
+}
+
+
+// 判斷是否為首頁輪播照片
+function isSelected(value) {
+
+    return ['true', '1'].includes(
+        String(value).trim().toLowerCase()
+    );
 
 }
 
 
-// =========================================
-// 啟動
-// =========================================
+// 數字補零，例如 1 → 01
+function pad(value) {
+
+    return String(value).padStart(2, '0');
+
+}
+
+
+// ==============================
+// 啟動功能
+// ==============================
 
 initMenu();
-
-// =========================================
-// 功能：隨機首頁大圖
-// =========================================
-
-function initHero(photos, regions){
-
-    const heroImg =
-        document.querySelector('#hero-img');
-
-    const heroRegion =
-        document.querySelector('#hero-region');
-
-    const heroDate =
-        document.querySelector('#hero-date');
-
-
-    // 沒有首頁大圖就跳過
-
-    if(!heroImg) return;
-
-
-    // 篩選所有首頁輪播照片
-
-    const featuredPhotos = photos.filter(photo =>
-        photo.featured === true && photo.src
-    );
-
-
-    if(featuredPhotos.length === 0) return;
-
-
-    // 取得上一次顯示的照片
-
-    let lastPhoto = null;
-
-    try{
-
-        lastPhoto = sessionStorage.getItem('lastHero');
-
-    }catch(err){
-
-        console.warn(err);
-
-    }
-
-
-    // 避免連續出現同一張照片
-
-    let availablePhotos = featuredPhotos.filter(photo =>
-        photo.id !== lastPhoto
-    );
-
-
-    if(availablePhotos.length === 0){
-
-        availablePhotos = featuredPhotos;
-
-    }
-
-
-    // 隨機選擇一張照片
-
-    const randomIndex = Math.floor(
-        Math.random() * availablePhotos.length
-    );
-
-    const selectedPhoto =
-        availablePhotos[randomIndex];
-
-
-    // 記錄本次照片
-
-    try{
-
-        sessionStorage.setItem(
-            'lastHero',
-            selectedPhoto.id
-        );
-
-    }catch(err){
-
-        console.warn(err);
-
-    }
-
-
-    // 照片載入後淡入
-
-    heroImg.onload = function(){
-
-        heroImg.classList.add('loaded');
-
-    };
-
-
-    heroImg.src = safeUrl(selectedPhoto.src);
-
-    heroImg.alt =
-        selectedPhoto.title || selectedPhoto.region;
-
-
-    // 找出照片對應的地區資料
-
-    const region = regions.find(en =>
-        en.region === selectedPhoto.region
-    );
-
-
-    // 顯示地區名稱及旅遊日期
-
-    if(region){
-
-        heroRegion.textContent =
-            region.name_en.toUpperCase();
-
-        heroDate.textContent = region.days;
-
-    }
-
-}
-
-
-initCards();
+initRegions();
