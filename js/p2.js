@@ -27,9 +27,18 @@ async function initMenu() {
     const menu = $('.menu');
 
     try {
-        const response = await fetch('nav.html');
-        if (!response.ok) throw new Error('nav.html 載入失敗');
-        nav.innerHTML = await response.text();
+        // 使用 jQuery AJAX 載入共用導覽列；若 CDN 無法載入，保留原生 fetch 備援。
+        if (window.jQuery) {
+            nav.innerHTML = await window.jQuery.ajax({
+                url: 'nav.html',
+                dataType: 'text',
+                timeout: 10000
+            });
+        } else {
+            const response = await fetch('nav.html');
+            if (!response.ok) throw new Error('nav.html 載入失敗');
+            nav.innerHTML = await response.text();
+        }
     } catch (error) {
         console.warn(error);
         nav.innerHTML = '<a href="index.html#fukuoka">Fukuoka</a><a href="index.html#kyoto">Kyoto</a><a href="index.html#vienna">Vienna</a>';

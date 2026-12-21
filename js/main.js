@@ -16,9 +16,18 @@ async function initMenu() {
     const nav = document.querySelector('header nav');
     const menu = document.querySelector('.menu');
     try {
-        const res = await fetch('nav.html');
-        if (!res.ok) throw new Error('nav.html 載入失敗');
-        nav.innerHTML = await res.text();
+        // 使用 jQuery AJAX 載入共用導覽列；若 CDN 無法載入，保留原生 fetch 備援。
+        if (window.jQuery) {
+            nav.innerHTML = await window.jQuery.ajax({
+                url: 'nav.html',
+                dataType: 'text',
+                timeout: 10000
+            });
+        } else {
+            const res = await fetch('nav.html');
+            if (!res.ok) throw new Error('nav.html 載入失敗');
+            nav.innerHTML = await res.text();
+        }
     } catch (error) {
         console.warn(error);
         nav.innerHTML = '<a href="#fukuoka">Fukuoka</a><a href="#kyoto">Kyoto</a><a href="#vienna">Vienna</a><a href="p2.html">View Album ↗</a>';
