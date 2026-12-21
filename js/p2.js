@@ -11,11 +11,11 @@ const CATEGORY_NAMES = {
 
 const $ = selector => document.querySelector(selector);
 const viewer = $('#photo-viewer');
-const gallery = $('#gallery');
-const status = $('#album-status');
+const p2Gallery = $('#p2-gallery');
+const status = $('#p2-status');
 
 let region = null;
-let albumPhotos = [];
+let p2Photos = [];
 let currentPhotos = [];
 let currentIndex = 0;
 let activeCategory = 'all';
@@ -32,7 +32,7 @@ async function initMenu() {
         nav.innerHTML = await response.text();
     } catch (error) {
         console.warn(error);
-        nav.innerHTML = '<a href="index.html#fukuoka">Fukuoka</a><a href="index.html#kyoto">Kyoto</a><a href="index.html#vienna">Vienna</a><a href="p2.html">View Album ↗</a>';
+        nav.innerHTML = '<a href="index.html#fukuoka">Fukuoka</a><a href="index.html#kyoto">Kyoto</a><a href="index.html#vienna">Vienna</a>';
     }
 
     function toggle(open) {
@@ -98,7 +98,7 @@ function categoryName(key) {
 }
 
 // 03. 根據 region 及 gallery 欄位選出完整相簿
-async function initAlbum() {
+async function initP2() {
     try {
         const data = await loadData();
         const requestedRegion = new URLSearchParams(location.search).get('region') || DEFAULT_REGION;
@@ -113,26 +113,28 @@ async function initAlbum() {
         }
 
         // 只顯示勾選 gallery 的照片，不把首頁精選照誤當成完整相簿
-        albumPhotos = data.photos.filter(photo =>
+        p2Photos = data.photos.filter(photo =>
             photo.region === region.region && isSelected(photo.gallery) && safeUrl(photo.src)
-        ).sort((a, b) => Number(a.sort || 0) - Number(b.sort || 0));
+        );
+
+        // 每次開啟或重新整理頁面皆亂數重排，不改變 Sheet 順序
+        p2Photos = shufflePhotos(p2Photos);
 
         document.title = (region.name_en || region.name) + ' | WanderIng';
-        $('#album-name').textContent = region.name_en || region.name;
-        $('#album-country').textContent = region.country || '';
-        $('#album-date').textContent = region.days || '';
-        $('#album-subtitle').textContent = region.subtitle || '';
-        $('#album-description').textContent = region.description || '';
-        $('#back-link').href = 'index.html#' + encodeURIComponent(region.region);
+        $('#p2-name').textContent = region.name_en || region.name;
+        $('#p2-country').textContent = region.country || '';
+        $('#p2-date').textContent = region.days || '';
+        $('#p2-subtitle').textContent = region.subtitle || '';
+        $('#p2-description').textContent = region.description || '';
 
-        if (!albumPhotos.length) {
+        if (!p2Photos.length) {
             status.textContent = '這個地區的詳細相簿尚未開放。';
             return;
         }
 
         status.textContent = '';
         renderFilters();
-        renderGallery();
+        renderP2Gallery();
     } catch (error) {
         console.warn(error);
         status.textContent = '無法載入相簿，請確認試算表部署網址與 data/travel.json。';
@@ -141,8 +143,8 @@ async function initAlbum() {
 
 // 04. 自動依 category 欄位建立分類按鈕
 function renderFilters() {
-    const filters = $('.album-filters');
-    const keys = [...new Set(albumPhotos.map(categoryKey).filter(Boolean))];
+    const filters = $('.p2-filters');
+    const keys = [...new Set(p2Photos.map(categoryKey).filter(Boolean))];
     const ordered = [
         ...Object.keys(CATEGORY_NAMES).filter(key => keys.includes(key)),
         ...keys.filter(key => !(key in CATEGORY_NAMES))
@@ -160,26 +162,52 @@ function renderFilters() {
             filters.querySelectorAll('button').forEach(item => {
                 item.setAttribute('aria-pressed', String(item.dataset.category === key));
             });
-            renderGallery();
+            renderP2Gallery();
         });
         filters.append(button);
     }
 
-    $('.album-toolbar').hidden = false;
+    $('.p2-toolbar').hidden = false;
 }
 
-// 05. 建立瀑布流：圖片以自然比例呈現
-function renderGallery() {
-    currentPhotos = activeCategory === 'all' ? albumPhotos
-        : albumPhotos.filter(photo => categoryKey(photo) === activeCategory);
+// 05. 每次載入只洗牌一次，分類時保留這次的隨機順序
+function shufflePhotos(photos) {
+    const shuffled = [...photos];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+// 每 8 張照片使用一組固定拼貼版型；剩餘 1～7 張也有專屬版型
+const PHOTOS_PER_COLLAGE = 8;
+
+function createCollage(count) {
+    const collage = document.createElement('div');
+    collage.className = 'p2-collage';
+    collage.dataset.count = String(count);
+    return collage;
+}
+
+// 將隨機排序後的照片填入固定格位
+function renderP2Gallery() {
+    currentPhotos = activeCategory === 'all' ? p2Photos
+        : p2Photos.filter(photo => categoryKey(photo) === activeCategory);
 
     $('#photo-count').textContent = currentPhotos.length + (currentPhotos.length === 1 ? ' photo' : ' photos');
-    gallery.replaceChildren();
+    p2Gallery.replaceChildren();
+    let collage;
 
     currentPhotos.forEach((photo, index) => {
+        // 開啟新的一組；依實際剩餘照片數量選擇版型
+        if (index % PHOTOS_PER_COLLAGE === 0) {
+            collage = createCollage(Math.min(PHOTOS_PER_COLLAGE, currentPhotos.length - index));
+            p2Gallery.append(collage);
+        }
         const card = document.createElement('button');
         card.type = 'button';
-        card.className = 'gallery-photo';
+        card.className = 'p2-photo';
         card.setAttribute('aria-label', '查看照片：' + (photo.title || photo.location || '旅行照片'));
         card.addEventListener('click', () => openViewer(index, card));
 
@@ -190,7 +218,7 @@ function renderGallery() {
         img.draggable = false;
 
         const caption = document.createElement('span');
-        caption.className = 'gallery-caption';
+        caption.className = 'p2-caption';
         caption.setAttribute('aria-hidden', 'true');
         const title = document.createElement('strong');
         title.textContent = photo.title || photo.location || '';
@@ -208,7 +236,7 @@ function renderGallery() {
 
         card.append(img, caption);
         img.src = safeUrl(photo.src);
-        gallery.append(card);
+        collage.append(card);
     });
 }
 
@@ -303,4 +331,4 @@ function initViewer() {
 // 啟動
 initMenu();
 initViewer();
-initAlbum();
+initP2();

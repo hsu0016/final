@@ -4,17 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Album | WanderIng</title>
+    <title>P2 | WanderIng</title>
     <link rel="stylesheet" href="css/final.css">
     <link rel="stylesheet" href="css/p2.css">
     <script src="js/p2.js" defer></script>
 </head>
 
-<body id="gototop" class="album-page">
+<body id="gototop" class="p2-page">
 
     <!-- 導覽列：沿用首頁 nav.html -->
     <header>
-        <div class="logo"><a href="index.html">WanderIng</a></div>
+        <div class="logo"><a id="back-link" class="p2-back" href="index.html">← Back to home</a></div>
         <nav id="site-nav" aria-label="網站導覽"></nav>
         <button class="menu" type="button" aria-label="開啟選單"
                 aria-expanded="false" aria-controls="site-nav">
@@ -25,31 +25,30 @@
         </button>
     </header>
 
-    <main class="album-main">
+    <main class="p2-main">
         <!-- 相簿介紹 -->
-        <section class="album-intro" aria-labelledby="album-name">
-            <div class="album-heading">
-                <a id="back-link" class="album-back" href="index.html#kyoto">← Back to Home</a>
-                <p id="album-country" class="album-country"></p>
-                <h1 id="album-name">Kyoto</h1>
-                <p id="album-date" class="album-date"></p>
+        <section class="p2-intro" aria-labelledby="p2-name">
+            <div class="p2-heading">
+                <p id="p2-country" class="p2-country"></p>
+                <h1 id="p2-name">Kyoto</h1>
+                <p id="p2-date" class="p2-date"></p>
             </div>
-            <div class="album-description">
-                <h2 id="album-subtitle"></h2>
-                <p id="album-description"></p>
+            <div class="p2-description">
+                <h2 id="p2-subtitle"></h2>
+                <p id="p2-description"></p>
             </div>
         </section>
 
         <!-- 照片分類 -->
-        <section class="album-collection" aria-label="照片相簿">
-            <div class="album-toolbar" hidden>
-                <div class="album-filters" aria-label="照片分類"></div>
+        <section class="p2-collection" aria-label="照片相簿">
+            <div class="p2-toolbar" hidden>
+                <div class="p2-filters" aria-label="照片分類"></div>
                 <p id="photo-count" aria-live="polite"></p>
             </div>
-            <p id="album-status" role="status">正在載入照片…</p>
+            <p id="p2-status" role="status">正在載入照片…</p>
 
-            <!-- 瀑布流照片由 JavaScript 產生 -->
-            <div id="gallery" class="gallery"></div>
+            <!-- 固定拼貼格位由 JavaScript 建立，照片每次重新整理隨機填入 -->
+            <div id="p2-gallery" class="p2-gallery"></div>
         </section>
     </main>
 
