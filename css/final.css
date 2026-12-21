@@ -246,8 +246,8 @@ header nav a:hover {
     top: 100%;
     left: 0;
     width: 100%;
-    padding-top: 10px;
-    font: 400 1.45rem/1.3 var(--en-text);
+    padding-top: 5px;
+    font: 400 1.6rem/1.3 var(--en-text);
     letter-spacing: 0;
     text-align: center;
 }
